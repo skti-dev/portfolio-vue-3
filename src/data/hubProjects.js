@@ -211,9 +211,8 @@ export const districts = {
 export const places = ["valise", "sis", "ia", "jog", "edu", "cafe"];
 
 export const support = {
-  buyMeACoffee: "https://buymeacoffee.com/", // TODO: add username
-  githubSponsors: "https://github.com/sponsors/skti-dev",
-  pixKey: "", // TODO: add Pix key
+  buyMeACoffee: "https://buymeacoffee.com/sktidev",
+  pixKey: "d38f8d3f-5cfc-471b-abe9-2c4831f4e946",
 };
 
 export const valise = { url: "https://valise.app.br/" };

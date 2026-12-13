@@ -92,10 +92,12 @@
           <h2>{{ $t('hub.cafe.title') }}</h2>
           <p class="muted">{{ $t('hub.cafe.text') }}</p>
           <a class="cta red" :href="support.buyMeACoffee" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
-          <a class="cta outline" :href="support.githubSponsors" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
           <div v-if="support.pixKey" class="pix">
             <strong>Pix</strong>
             <code>{{ support.pixKey }}</code>
+            <button type="button" class="cta outline copy" @click="copyPix">
+              {{ pixCopied ? $t('hub.cafe.copied') : $t('hub.cafe.copy') }}
+            </button>
           </div>
         </template>
 
@@ -133,6 +135,19 @@ const GithubIcon = icon(
   '0 0 16 16',
   'M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z'
 )
+
+const pixCopied = ref(false)
+let pixTimer
+async function copyPix() {
+  try {
+    await navigator.clipboard.writeText(support.pixKey)
+    pixCopied.value = true
+    clearTimeout(pixTimer)
+    pixTimer = setTimeout(() => (pixCopied.value = false), 2000)
+  } catch {
+    pixCopied.value = false
+  }
+}
 
 const stage = ref(null)
 const labelEls = {} // plain object: the island moves these elements every frame
@@ -212,7 +227,10 @@ watch(locale, () => {
   })
 })
 
-onBeforeUnmount(() => island?.dispose())
+onBeforeUnmount(() => {
+  island?.dispose()
+  clearTimeout(pixTimer)
+})
 
 defineExpose({ select })
 </script>
@@ -596,6 +614,15 @@ defineExpose({ select })
   padding: 14px;
   border-radius: 16px;
   background: var(--surface);
+}
+.pix code {
+  word-break: break-all;
+}
+.pix .copy {
+  margin-top: 8px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
 }
 @media (max-width: 720px) {
   .hub {

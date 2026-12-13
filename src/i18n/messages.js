@@ -161,7 +161,7 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
       links: { demo: "Abrir demo", code: "Ver código", codePart: "Código · {part}" },
       parts: { app: "App", api: "API", front: "Frontend", back: "Backend", web: "Bot web", telegram: "Bot Telegram", generator: "Gerador" },
       bubbles: { ia: "oi!", edu: "ding!" },
-      cafe: { title: "Me paga um café?", text: "Tudo aqui é aberto e mantido no meu tempo livre. Se algum projeto te ajudou, um café mantém a ilha crescendo." },
+      cafe: { title: "Me paga um café?", text: "Tudo aqui é aberto e mantido no meu tempo livre. Se algum projeto te ajudou, um café mantém a ilha crescendo.", copy: "Copiar chave Pix", copied: "Chave copiada!" },
       valise: { badge: "Premium", text: "App de viagem para agências: roteiro dia a dia que funciona sem internet, documentos cifrados no aparelho e um assistente de IA para cada viajante.", cta: "Conhecer o Valise" },
       loader: {
         label: "Carregando a ilha",
@@ -359,7 +359,7 @@ Freelance: full projects directly with clients and landing pages for marketing a
       links: { demo: "Open demo", code: "View code", codePart: "Code · {part}" },
       parts: { app: "App", api: "API", front: "Frontend", back: "Backend", web: "Web bot", telegram: "Telegram bot", generator: "Generator" },
       bubbles: { ia: "hi!", edu: "ding!" },
-      cafe: { title: "Buy me a coffee?", text: "Everything here is open and maintained in my spare time. If a project helped you, a coffee keeps the island growing." },
+      cafe: { title: "Buy me a coffee?", text: "Everything here is open and maintained in my spare time. If a project helped you, a coffee keeps the island growing.", copy: "Copy Pix key", copied: "Key copied!" },
       valise: { badge: "Premium", text: "Travel app for agencies: a day-by-day itinerary that works offline, documents encrypted on the device and an AI assistant for each traveler.", cta: "Discover Valise" },
       loader: {
         label: "Loading the island",
