@@ -68,8 +68,8 @@ export const districts = {
           pt: "Bots de Telegram e web que respondem a partir de uma base de conhecimento. Fácil de adaptar.",
           en: "Telegram and web bots that answer from a knowledge base. Easy to adapt.",
         },
-        ease: 1,
-        status: "working",
+        ease: 2, // demo offline: needs a Groq key and a current model
+        status: "incomplete",
         links: [
           { kind: "demo", url: "https://skti-dev-python-chatbot.streamlit.app/" },
           { kind: "web", url: gh("python-chatbot") },
@@ -105,7 +105,7 @@ export const districts = {
           pt: "Classifica marca e modelo a partir de uma foto, com ResNet50.",
           en: "Classifies make and model from a photo, using ResNet50.",
         },
-        ease: 2,
+        ease: 3, // no API key needed; download the model and run
         status: "experiment",
         links: [{ kind: "repo", url: gh("identificacao-de-carros") }],
       },
@@ -204,7 +204,7 @@ export const districts = {
       {
         id: "cube",
         title: "Cubo CSS",
-        desc: { pt: "Um cubo 3D só com CSS.", en: "A 3D cube made only with CSS." },
+        desc: { pt: "Um cubo 3D feito com CSS.", en: "A 3D cube built with CSS." },
         ease: 4, // no live demo yet: open cubo.html locally
         status: "study",
         links: [{ kind: "repo", url: gh("CSS-Cube") }],
