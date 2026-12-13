@@ -24,7 +24,6 @@
   --primary-color: #8db4d9;
   --secondary-color: #e48fa8;
   --tertiary-color: #a796c9;
-  --primary-gradient: linear-gradient(to right, #8f4a60, #4f4466, #24405a);
   --purple-rgb: 141, 180, 217;
   --on-primary: #0f1724;
   --bg: #11141c;
@@ -37,6 +36,43 @@
   --world-sky: #1a2336;
   --world-ink: #eef1f7;
   color-scheme: dark;
+}
+
+/* Dark header: solid near-black bar with a thin brand line, instead of the
+   bright gradient that clashes with the dark page */
+[data-theme="dark"] .header {
+  background: #0d1017;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(to right, #C06C84, #6C5B7B, #355C7D);
+}
+[data-theme="dark"] .nav-links a {
+  color: #e7e9f0;
+}
+[data-theme="dark"] .nav-links a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .language-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e7e9f0;
+}
+[data-theme="dark"] .language-btn.active,
+[data-theme="dark"] .language-btn:hover {
+  background: rgba(228, 143, 168, 0.22);
+  color: #ffffff;
+}
+@media (max-width: 767px) {
+  [data-theme="dark"] .nav-links {
+    background: #0d1017;
+  }
 }
 
 body,
@@ -474,7 +510,7 @@ body.mobile-menu-open {
 
 /* Footer */
 .footer {
-  background: #212121;
+  background: #0a0b0f;
   color: white;
   text-align: center;
   padding: 1.5rem 0;
