@@ -197,7 +197,7 @@ export const districts = {
         id: "tictactoe",
         title: "Jogo da velha",
         desc: { pt: "O tutorial do React, feito à mão.", en: "The React tutorial, built by hand." },
-        ease: 1,
+        ease: 3, // no live demo yet: clone and run
         status: "study",
         links: [{ kind: "repo", url: gh("tic-tac-toe-react") }],
       },
@@ -205,7 +205,7 @@ export const districts = {
         id: "cube",
         title: "Cubo CSS",
         desc: { pt: "Um cubo 3D só com CSS.", en: "A 3D cube made only with CSS." },
-        ease: 1,
+        ease: 4, // no live demo yet: open cubo.html locally
         status: "study",
         links: [{ kind: "repo", url: gh("CSS-Cube") }],
       },
