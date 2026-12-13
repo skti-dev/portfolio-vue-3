@@ -15,8 +15,9 @@ jobs:
       pages: write
       id-token: write
 
+    # Pull requests only build; the site is deployed on push to main.
     environment:
-      name: github-pages
+      name: ${{ github.event_name == 'push' && 'github-pages' || '' }}
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
@@ -26,7 +27,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
@@ -38,13 +39,16 @@ jobs:
           VITE_CHATBOT_API_URL: ${{ vars.VITE_CHATBOT_API_URL }}
 
       - name: Setup Pages
+        if: github.event_name == 'push'
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "./dist"
 
       - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
         id: deployment
         uses: actions/deploy-pages@v4

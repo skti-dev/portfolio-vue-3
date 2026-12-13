@@ -57,9 +57,9 @@ defineEmits(['download-diploma'])
 .about-item {
   margin-bottom: 3rem;
   padding: 2rem;
-  background: white;
+  background: var(--surface);
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px var(--shadow);
   transition: transform 0.3s ease;
 }
 
@@ -90,7 +90,7 @@ defineEmits(['download-diploma'])
   align-items: center;
   gap: 0.5rem;
   background: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   text-decoration: none;

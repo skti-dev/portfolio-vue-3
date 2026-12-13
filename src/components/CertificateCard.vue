@@ -70,12 +70,12 @@ const formatDatetime = (dateString) => {
 
 <style scoped>
 .certificate-card {
-  background: white;
+  background: var(--surface);
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 20px var(--shadow);
   transition: all 0.3s ease;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   height: 280px;
   display: flex;
   flex-direction: column;
@@ -119,7 +119,7 @@ const formatDatetime = (dateString) => {
 .certificate-icon {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--tertiary-color) 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -188,8 +188,8 @@ const formatDatetime = (dateString) => {
 }
 
 .certificate-hours {
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--background-secondary);
+  color: var(--text-color);
   padding: 0.25rem 0.75rem;
   border-radius: 15px;
   font-size: 0.85rem;
@@ -197,7 +197,7 @@ const formatDatetime = (dateString) => {
 }
 
 .certificate-date {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.85rem;
   font-weight: 500;
 }
@@ -205,7 +205,7 @@ const formatDatetime = (dateString) => {
 .certificate-footer {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--border);
 }
 
 .certificate-link {
@@ -220,7 +220,7 @@ const formatDatetime = (dateString) => {
 }
 
 .certificate-link:hover {
-  color: #4c1d95;
+  color: var(--tertiary-color);
   transform: translateX(2px);
 }
 

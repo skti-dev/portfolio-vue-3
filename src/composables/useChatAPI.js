@@ -1,6 +1,8 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { usePortfolioData } from "./usePortfolioData";
+import { useCertificateData } from "./useCertificateData";
+import { districts, valise } from "@/data/hubProjects.js";
 
 const formatPhone = (digits) =>
   digits.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/, "+$1 ($2) $3-$4");
@@ -10,6 +12,7 @@ export function useChatAPI(apiBaseUrl) {
   const isLoading = ref(false);
   const error = ref(null);
   const { contact } = usePortfolioData();
+  const { certificates } = useCertificateData();
 
   // Contact details aren't present as text on the page, so they're sent explicitly.
   // Placed first so the worker's context truncation never drops them.
@@ -30,42 +33,83 @@ export function useChatAPI(apiBaseUrl) {
     };
   };
 
+  // The site itself is a showcase: tell the assistant how it was built so it can
+  // answer "how was this made?" and pitch similar work to companies.
+  const getSiteSection = () => {
+    const isPt = locale.value !== "en";
+    const path = window.location.pathname.replace(/^\/portfolio-vue-3/, "") || "/";
+    return isPt
+      ? {
+          section: "Sobre este site",
+          content: [
+            "A página inicial é uma ilha 3D em voxel art, interativa: cada construção é uma categoria de projetos (prédios = sistemas, robô = IA, controle de videogame = jogos, escola = educação, caneca = apoiar com um café, balão = Valise, o produto pago).",
+            "Feito pelo Augusto com Vue 3, Vite e Three.js (WebGL): câmera isométrica, modelos voxel com InstancedMesh, animações por lugar, modo claro/escuro, tela de carregamento com um skatista em pixel art que faz manobras a cada clique, e este assistente de IA rodando num Cloudflare Worker. Hospedado no GitHub Pages, sem backend próprio.",
+            "Se perguntarem como o site foi feito, explique isso. Se a pessoa ou empresa quiser um site interativo, 3D ou com IA assim, diga que o Augusto faz esse tipo de projeto sob medida para empresas e convide a entrar em contato pelos links de contato.",
+            `Página atual: ${path === "/sobre" ? "Sobre (formação, experiência, certificados e contato)" : "Ilha de projetos"}.`,
+          ].join("\n"),
+        }
+      : {
+          section: "About this website",
+          content: [
+            "The home page is an interactive 3D voxel-art island: each building is a project category (towers = systems, robot = AI, game controller = games, school = education, mug = support with a coffee, balloon = Valise, the paid product).",
+            "Built by Augusto with Vue 3, Vite and Three.js (WebGL): isometric camera, voxel models with InstancedMesh, per-place animations, light/dark mode, a loading screen with a pixel-art skater that lands tricks on click, and this AI assistant running on a Cloudflare Worker. Hosted on GitHub Pages with no custom backend.",
+            "If asked how the site was made, explain this. If a person or company wants an interactive, 3D or AI-powered website like this, say Augusto builds these custom for companies and invite them to get in touch through the contact links.",
+            `Current page: ${path === "/sobre" ? "About (education, experience, certificates and contact)" : "Project island"}.`,
+          ].join("\n"),
+        };
+  };
+
+  // Projects live in the 3D scene and About lives on another page, so neither can be
+  // scraped from the DOM: send them from the data sources.
+  const getProjectsSection = () => {
+    const isPt = locale.value !== "en";
+    const lang = isPt ? "pt" : "en";
+    const lines = Object.values(districts).flatMap((d) =>
+      d.projects.map((p) => `- ${p.title}: ${p.desc[lang]} (${t("hub.ease." + p.ease)}, ${t("hub.progress", { n: p.progress })}) ${p.links[0].url}`)
+    );
+    lines.push(`- Valise (${isPt ? "produto pago" : "paid product"}): ${t("hub.valise.text")} ${valise.url}`);
+    return {
+      section: isPt ? "Projetos open source" : "Open source projects",
+      content: lines.join("\n"),
+    };
+  };
+
+  const getAboutSection = () => ({
+    section: t("nav.about"),
+    content: [
+      `${t("about.education")}: ${t("about.educationText")}`,
+      `${t("about.mainProjects")}: ${t("about.mainProjectsText")}`,
+    ]
+      .join("\n")
+      .substring(0, 1500),
+  });
+
+  const getCertificatesSection = () => ({
+    section: t("nav.certificates"),
+    content: certificates.value
+      .map((c) => `- ${c.title} (${c.institution}, ${c.hours}h, ${c.date})`)
+      .join("\n"),
+  });
+
+  // Order matters: the worker truncates the context at ~8000 characters.
   const getPageContext = () => {
-    try {
-      const sections = document.querySelectorAll("[data-section], .section");
-      const content = Array.from(sections)
-        .map((section) => {
-          const title = section
-            .querySelector("h1, h2, h3, h4, h5, h6, .section-title")
-            ?.textContent?.trim();
-          const text = section.textContent
-            ?.replace(/\s+/g, " ")
-            .trim()
-            .substring(0, 500);
-
-          return {
-            section: title || "Untitled Section",
-            content: text || "",
-          };
-        })
-        .filter((item) => item.content.length > 0);
-
-      content.unshift(getContactSection());
-
-      return {
-        language: locale.value,
-        sections: content,
-        url: window.location.href,
-        timestamp: new Date().toISOString(),
-      };
-    } catch (err) {
-      console.warn("Failed to extract page context:", err);
-      return {
-        language: locale.value,
-        sections: [getContactSection()],
-        url: window.location.href,
-      };
-    }
+    const builders = [getContactSection, getSiteSection, getAboutSection, getProjectsSection, getCertificatesSection];
+    const sections = builders
+      .map((build) => {
+        try {
+          return build();
+        } catch (err) {
+          console.warn("Failed to build chat context section:", err);
+          return null;
+        }
+      })
+      .filter((item) => item?.content);
+    return {
+      language: locale.value,
+      sections,
+      url: window.location.href,
+      timestamp: new Date().toISOString(),
+    };
   };
 
   const sendMessage = async (message) => {

@@ -116,7 +116,7 @@ defineEmits(['scroll-to'])
 }
 
 .btn-primary {
-  background: white;
+  background: var(--surface);
   color: var(--primary-color);
 }
 
@@ -132,7 +132,7 @@ defineEmits(['scroll-to'])
 }
 
 .btn-secondary:hover {
-  background: white;
+  background: var(--surface);
   color: var(--primary-color);
   transform: translateY(-2px);
 }

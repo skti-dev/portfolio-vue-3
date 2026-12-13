@@ -49,12 +49,12 @@ defineEmits(['track-click'])
 
 <style scoped>
 .project-card {
-  background: white;
+  background: var(--surface);
   border-radius: 12px;
   padding: 2rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px var(--shadow);
   transition: all 0.3s ease;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -114,7 +114,7 @@ defineEmits(['track-click'])
   align-items: center;
   gap: 0.5rem;
   background: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   text-decoration: none;

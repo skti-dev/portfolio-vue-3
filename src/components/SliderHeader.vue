@@ -110,7 +110,7 @@ defineEmits(['previous', 'next'])
 
 .slider-btn:hover:not(:disabled) {
   background: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   transform: scale(1.1);
 }
 

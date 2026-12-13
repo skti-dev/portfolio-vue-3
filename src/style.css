@@ -1,9 +1,115 @@
 :root {
+  /* Brand */
   --primary-color: #355C7D;
   --secondary-color: #C06C84;
+  --tertiary-color: #6C5B7B;
   --primary-gradient: linear-gradient(to right, #C06C84, #6C5B7B, #355C7D);
-  --background-secondary: #f0f0f0;
-  --purple-rgb: 102, 126, 234;
+  --purple-rgb: 53, 92, 125;
+  --on-primary: #ffffff;
+  /* Surfaces & text */
+  --bg: #f6f5f8;
+  --surface: #ffffff;
+  --background-secondary: #eeecf2;
+  --border: #e2dfe8;
+  --text-color: #1e2230;
+  --text-muted: #5d6275;
+  --shadow: rgba(30, 34, 48, 0.1);
+  /* Hub world */
+  --world-sky: #dbe6f0;
+  --world-ink: #1f3a52;
+  /* Premium (Valise): bright yellow on light, softer gold on dark */
+  --premium: #ffd21f;
+  --premium-strong: #f5b800;
+  --premium-soft: #fff1a6;
+  --premium-icon: #b88a00;
+  --on-premium: #2b2100;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --primary-color: #8db4d9;
+  --secondary-color: #e48fa8;
+  --tertiary-color: #a796c9;
+  --purple-rgb: 141, 180, 217;
+  --on-primary: #0f1724;
+  --bg: #11141c;
+  --surface: #1a1f2b;
+  --background-secondary: #151922;
+  --border: #2b3242;
+  --text-color: #e7e9f0;
+  --text-muted: #a2a8ba;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --world-sky: #1a2336;
+  --world-ink: #eef1f7;
+  --premium: #f2c230;
+  --premium-strong: #e0a800;
+  --premium-soft: rgba(242, 194, 48, 0.14);
+  --premium-icon: #e0a800;
+  color-scheme: dark;
+}
+
+/* Dark header: translucent bar in the page's own tone (no hard contrast
+   against the dark page), brand color only on the logo and active state */
+[data-theme="dark"] .header {
+  background: rgba(17, 20, 28, 0.82);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+[data-theme="dark"] .logo {
+  background: linear-gradient(90deg, #e48fa8, #a796c9 55%, #8db4d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"] .nav-links a {
+  color: #a2a8ba;
+  transition: color 0.2s ease;
+}
+[data-theme="dark"] .nav-links a:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+[data-theme="dark"] .nav-links li:nth-child(-n+2) a.router-link-exact-active {
+  color: #ffffff;
+}
+[data-theme="dark"] .language-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a2a8ba;
+  border-radius: 6px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+[data-theme="dark"] .language-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+}
+[data-theme="dark"] .language-btn.active {
+  color: #ffffff;
+  border-color: rgba(228, 143, 168, 0.55);
+  background: rgba(228, 143, 168, 0.12);
+}
+@media (min-width: 768px) {
+  [data-theme="dark"] .nav-links li:nth-child(-n+2) a.router-link-exact-active {
+    box-shadow: inset 0 -2px 0 #e48fa8;
+    padding-bottom: 4px;
+  }
+}
+@media (max-width: 767px) {
+  [data-theme="dark"] .nav-links {
+    background: #11141c;
+  }
+  [data-theme="dark"] .nav-links a {
+    color: #e7e9f0;
+  }
+}
+
+body,
+.section,
+.section-title {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 
@@ -16,8 +122,8 @@
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
-  color: #212121;
-  background-color: #f8f9fa;
+  color: var(--text-color);
+  background-color: var(--bg);
   overflow-x: hidden;
   transition: overflow 0.3s ease;
 }
@@ -42,7 +148,7 @@ body.mobile-menu-open {
   top: 0;
   width: 100%;
   z-index: 1000; /* Base layer */
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px var(--shadow);
 }
 
 .nav {
@@ -212,7 +318,7 @@ body.mobile-menu-open {
   text-align: center;
   font-size: 1.8rem;
   margin-bottom: 2rem;
-  color: #333;
+  color: var(--text-color);
   position: relative;
   padding: 0 1rem;
 }
@@ -286,12 +392,12 @@ body.mobile-menu-open {
 }
 
 .card {
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px var(--shadow);
   transition: transform 0.3s, box-shadow 0.3s;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
 }
@@ -302,13 +408,13 @@ body.mobile-menu-open {
 }
 
 .card h3 {
-  color: #667eea;
+  color: var(--primary-color);
   margin-bottom: 0.8rem;
   font-size: 1.1rem;
 }
 
 .card p {
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 1.2rem;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -333,22 +439,22 @@ body.mobile-menu-open {
 
 /* About Section - Mobile First */
 .about {
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px var(--shadow);
   margin: 1.5rem 0;
 }
 
 .about h3 {
-  color: #667eea;
+  color: var(--primary-color);
   margin-bottom: 0.8rem;
   font-size: 1.1rem;
 }
 
 .about p {
   margin-bottom: 1.2rem;
-  color: #666;
+  color: var(--text-muted);
   line-height: 1.7;
   font-size: 0.95rem;
   white-space: break-spaces;
@@ -371,12 +477,12 @@ body.mobile-menu-open {
   font-weight: 600;
   font-size: 0.95rem;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 2px 10px rgba(var(--purple-rgb), 0.3);
 }
 
 .download-link:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 15px rgba(var(--purple-rgb), 0.4);
   opacity: 0.95;
 }
 
@@ -393,13 +499,13 @@ body.mobile-menu-open {
 }
 
 .contact-item {
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
   padding: 1.5rem;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px var(--shadow);
   transition: transform 0.3s;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border);
 }
 
 .contact-item:hover {
@@ -409,12 +515,12 @@ body.mobile-menu-open {
 .contact-item i {
   font-size: 1.8rem;
   margin-bottom: 0.8rem;
-  color: #667eea;
+  color: var(--primary-color);
 }
 
 .contact-item h3 {
   margin-bottom: 0.8rem;
-  color: #333;
+  color: var(--text-color);
   font-size: 1.1rem;
 }
 
@@ -433,14 +539,7 @@ body.mobile-menu-open {
   opacity: 0.9;
 }
 
-/* Footer */
-.footer {
-  background: #212121;
-  color: white;
-  text-align: center;
-  padding: 1.5rem 0;
-  font-size: 0.9rem;
-}
+/* Footer styles live in components/Footer.vue */
 
 /* Chatbot Styles */
 .chatbot-container {
@@ -479,7 +578,7 @@ body.mobile-menu-open {
   right: 0;
   width: 350px;
   height: 500px;
-  background: white;
+  background: var(--surface);
   border-radius: 15px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
   overflow: hidden;
@@ -525,7 +624,7 @@ body.mobile-menu-open {
   height: 360px;
   overflow-y: auto;
   padding: 1rem;
-  background: #f8f9fa;
+  background: var(--bg);
 }
 
 .chatbot-message {
@@ -543,7 +642,7 @@ body.mobile-menu-open {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #667eea;
+  background: var(--primary-color);
   color: white;
   display: flex;
   align-items: center;
@@ -558,23 +657,23 @@ body.mobile-menu-open {
 }
 
 .chatbot-message .content {
-  background: white;
+  background: var(--surface);
   padding: 0.75rem;
   border-radius: 10px;
   max-width: 70%;
   font-size: 0.9rem;
   line-height: 1.4;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px var(--shadow);
 }
 
 .chatbot-message.user .content {
-  background: #667eea;
+  background: var(--primary-color);
   color: white;
 }
 
 .chatbot-input {
   padding: 1rem;
-  border-top: 1px solid #e9ecef;
+  border-top: 1px solid var(--border);
   display: flex;
   gap: 0.5rem;
 }
@@ -582,14 +681,14 @@ body.mobile-menu-open {
 .chatbot-input input {
   flex: 1;
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   border-radius: 25px;
   outline: none;
   font-size: 0.9rem;
 }
 
 .chatbot-input input:focus {
-  border-color: #667eea;
+  border-color: var(--primary-color);
 }
 
 .chatbot-send {

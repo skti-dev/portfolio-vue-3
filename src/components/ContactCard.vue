@@ -67,13 +67,13 @@ const isExternal = computed(() => {
 
 <style scoped>
 .contact-card {
-  background: white;
+  background: var(--surface);
   border-radius: 12px;
   padding: 2rem;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px var(--shadow);
   transition: all 0.3s ease;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
 }
 
 .contact-card:hover {
@@ -105,7 +105,7 @@ const isExternal = computed(() => {
   align-items: center;
   justify-content: center;
   background: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   text-decoration: none;
