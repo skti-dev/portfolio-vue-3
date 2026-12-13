@@ -62,9 +62,20 @@
           <article v-for="p in districts[selected].projects" :key="p.id" class="card">
             <a class="card-title" :href="p.links[0].url" target="_blank" rel="noopener noreferrer">{{ p.title }} <span aria-hidden="true">↗</span></a>
             <p>{{ p.desc[lang] }}</p>
-            <div class="pills">
+            <div class="meta">
               <span class="pill dark">{{ $t('hub.ease.' + p.ease) }}</span>
-              <span class="pill">{{ $t('hub.status.' + p.status) }}</span>
+              <div
+                class="progress"
+                :class="{ done: p.progress >= 100 }"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :aria-valuenow="p.progress"
+                :aria-label="$t('hub.progressLabel')"
+              >
+                <span class="progress-track"><span class="progress-fill" :style="{ width: p.progress + '%' }"></span></span>
+                <span class="progress-text">{{ $t('hub.progress', { n: p.progress }) }}</span>
+              </div>
             </div>
             <div class="links">
               <a v-for="l in p.links" :key="l.url" :href="l.url" target="_blank" rel="noopener noreferrer" class="link" :class="{ primary: l.kind === 'demo' }">
@@ -208,15 +219,23 @@ defineExpose({ select })
 
 <style scoped>
 .hub {
-  --premium: #f2c230;
-  --premium-strong: #e0a800;
-  --premium-soft: rgba(242, 194, 48, 0.14);
+  /* Valise premium: bright yellow on light, softer gold on dark */
+  --premium: #ffd21f;
+  --premium-strong: #f5b800;
+  --premium-soft: #fff1a6;
+  --premium-icon: #b88a00;
   --on-premium: #2b2100;
   position: relative;
   padding: 96px 16px 40px;
   background: var(--bg);
   font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text-color);
+}
+:global([data-theme='dark']) .hub {
+  --premium: #f2c230;
+  --premium-strong: #e0a800;
+  --premium-soft: rgba(242, 194, 48, 0.14);
+  --premium-icon: #e0a800;
 }
 .anchor {
   position: absolute;
@@ -433,6 +452,41 @@ defineExpose({ select })
 .card-title:hover {
   text-decoration: underline;
 }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.progress {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-gradient);
+}
+.progress.done .progress-fill {
+  background: #2e9e5b;
+}
+.progress-text {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
 .pills,
 .links {
   display: flex;
@@ -538,7 +592,7 @@ defineExpose({ select })
   gap: 6px;
 }
 .place.premium .place-name .icon {
-  color: var(--premium-strong);
+  color: var(--premium-icon);
 }
 .icon {
   flex: none;

@@ -65,7 +65,7 @@ export function useChatAPI(apiBaseUrl) {
     const isPt = locale.value !== "en";
     const lang = isPt ? "pt" : "en";
     const lines = Object.values(districts).flatMap((d) =>
-      d.projects.map((p) => `- ${p.title}: ${p.desc[lang]} (${t("hub.ease." + p.ease)}) ${p.links[0].url}`)
+      d.projects.map((p) => `- ${p.title}: ${p.desc[lang]} (${t("hub.ease." + p.ease)}, ${t("hub.progress", { n: p.progress })}) ${p.links[0].url}`)
     );
     lines.push(`- Valise (${isPt ? "produto pago" : "paid product"}): ${t("hub.valise.text")} ${valise.url}`);
     return {

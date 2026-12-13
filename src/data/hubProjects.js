@@ -1,6 +1,6 @@
 // Curated projects shown on the hub island.
 // ease: 1 = opens in the browser, 2 = runs with an API key, 3 = download & install, 4 = code to study
-// status keys map to hub.status.* in i18n.
+// progress: how complete the project is, 0-100 (shown as a bar).
 //
 // Order inside each place = best first: live demo, then the most complete and
 // working projects, then the easiest to run; studies and work in progress last.
@@ -23,7 +23,7 @@ export const districts = {
           en: "Cloudflare Worker with a 5-minute cron, KV and a query endpoint.",
         },
         ease: 2,
-        status: "example",
+        progress: 90,
         links: [code("weather-cloudflare-worker")],
       },
       {
@@ -34,7 +34,7 @@ export const districts = {
           en: "Multi-tenant SaaS as a modular monolith, with an extensive scheduling module.",
         },
         ease: 4,
-        status: "wip",
+        progress: 70,
         links: [code("aurea-ecossytem")],
       },
       {
@@ -45,7 +45,7 @@ export const districts = {
           en: "Auto repair shop manager: quotes, orders and customers. Mobile app + API.",
         },
         ease: 4,
-        status: "wip",
+        progress: 60,
         links: [code("oficina-app-frontend", "app"), code("oficina-app-backend", "api")],
       },
       {
@@ -56,7 +56,7 @@ export const districts = {
           en: "Online store with admin panel, shipping and Pix. Frontend + backend.",
         },
         ease: 4,
-        status: "incomplete",
+        progress: 50,
         links: [code("ecommerce-frontend", "front"), code("ecommerce-backend", "back")],
       },
     ],
@@ -71,7 +71,7 @@ export const districts = {
           en: "Telegram and web bots that answer from a knowledge base. Easy to adapt.",
         },
         ease: 1, // web demo on Streamlit Cloud (needs GROQ_API_KEY in the app's secrets)
-        status: "working",
+        progress: 95,
         links: [
           demo("https://skti-dev-python-chatbot.streamlit.app/"),
           code("python-chatbot", "web"),
@@ -86,7 +86,7 @@ export const districts = {
           en: "Paste a URL and get an AI summary, with guardrails and chat about the article.",
         },
         ease: 2,
-        status: "working",
+        progress: 90,
         links: [code("website-summary")],
       },
       {
@@ -97,7 +97,7 @@ export const districts = {
           en: "Clash of Clans assistant: send a screenshot and get strategies.",
         },
         ease: 2,
-        status: "working",
+        progress: 85,
         links: [code("coc-insights")],
       },
       {
@@ -108,7 +108,7 @@ export const districts = {
           en: "Classifies make and model from a photo, using ResNet50.",
         },
         ease: 3, // no API key needed; download the model and run
-        status: "experiment",
+        progress: 60,
         links: [code("identificacao-de-carros")],
       },
     ],
@@ -123,7 +123,7 @@ export const districts = {
           en: "Pipe-jumping game in plain JavaScript: score, increasing speed and a local ranking.",
         },
         ease: 1,
-        status: "working",
+        progress: 100,
         links: [demo("https://skti-dev.github.io/vanilla-js-game/"), code("vanilla-js-game")],
       },
       {
@@ -134,7 +134,7 @@ export const districts = {
           en: "Random skate trick generator.",
         },
         ease: 1,
-        status: "working",
+        progress: 100,
         links: [demo("https://skate-dice.vercel.app/"), code("skate-dice")],
       },
       {
@@ -145,7 +145,7 @@ export const districts = {
           en: "BepInEx mods made for co-op, published on Nexus.",
         },
         ease: 3,
-        status: "working",
+        progress: 100,
         links: [code("Nomad-Drive-mods")],
       },
       {
@@ -156,7 +156,7 @@ export const districts = {
           en: "Minecraft adventure mod (Fabric) with unique bosses, secrets and a story.",
         },
         ease: 3,
-        status: "wip",
+        progress: 60,
         links: [code("Fronteira-Mod")],
       },
     ],
@@ -168,7 +168,7 @@ export const districts = {
         title: "Pokédex",
         desc: { pt: "Pokédex em Angular.", en: "Pokédex in Angular." },
         ease: 1,
-        status: "study",
+        progress: 90,
         links: [demo("https://skti-dev.github.io/pokedex-angular/"), code("pokedex-angular")],
       },
       {
@@ -179,7 +179,7 @@ export const districts = {
           en: "Gamified BNCC quiz app, with an API and an AI question generator.",
         },
         ease: 3,
-        status: "working",
+        progress: 85,
         links: [
           code("bncc-frontend", "app"),
           code("bncc-backend", "api"),
@@ -191,7 +191,7 @@ export const districts = {
         title: "Jogo da velha",
         desc: { pt: "O tutorial do React, feito à mão.", en: "The React tutorial, built by hand." },
         ease: 3, // no live demo yet: clone and run
-        status: "study",
+        progress: 100,
         links: [code("tic-tac-toe-react")],
       },
       {
@@ -199,7 +199,7 @@ export const districts = {
         title: "Cubo CSS",
         desc: { pt: "Um cubo 3D feito com CSS.", en: "A 3D cube built with CSS." },
         ease: 4, // no live demo yet: open cubo.html locally
-        status: "study",
+        progress: 100,
         links: [code("CSS-Cube")],
       },
     ],
