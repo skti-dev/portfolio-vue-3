@@ -1,7 +1,13 @@
 <template>
   <div class="chatbot-container">
+    <!-- Mobile: opaque layer over the whole page so nothing shows behind the keyboard -->
+    <Transition name="chat-fade">
+      <div v-show="isOpen" class="chatbot-backdrop" aria-hidden="true"></div>
+    </Transition>
+
     <!-- Chatbot Window -->
-    <dialog 
+    <Transition name="chat-pop">
+    <dialog
       v-show="isOpen"
       class="chatbot-window" 
       aria-labelledby="chatbot-title"
@@ -58,7 +64,8 @@
         </form>
       </footer>
     </dialog>
-    
+    </Transition>
+
     <!-- Toggle Button -->
     <ChatbotToggle
       :is-open="isOpen"
@@ -129,7 +136,9 @@ watch(locale, () => {
 // Mobile: lock page scroll and fit the window to the visible area (keyboard included)
 const mobileQuery = window.matchMedia('(max-width: 768px)')
 
-const syncViewport = () => {
+let frame = 0
+const applyViewport = () => {
+  frame = 0
   const vv = window.visualViewport
   const root = document.documentElement
   if (!vv || !isOpen.value || !mobileQuery.matches) {
@@ -137,14 +146,34 @@ const syncViewport = () => {
     root.style.removeProperty('--chat-top')
     return
   }
-  root.style.setProperty('--chat-height', `${vv.height}px`)
-  root.style.setProperty('--chat-top', `${vv.offsetTop}px`)
+  root.style.setProperty('--chat-height', `${Math.round(vv.height)}px`)
+  root.style.setProperty('--chat-top', `${Math.round(vv.offsetTop)}px`)
+}
+// iOS fires resize/scroll many times while the keyboard slides: one update per frame
+const syncViewport = () => {
+  if (!frame) frame = requestAnimationFrame(applyViewport)
+}
+
+// overflow:hidden does not stop iOS from scrolling the page: pin the body instead
+let lockedScrollY = null
+const lockBody = (lock) => {
+  const body = document.body
+  if (lock && lockedScrollY === null) {
+    lockedScrollY = window.scrollY
+    Object.assign(body.style, { position: 'fixed', top: `-${lockedScrollY}px`, left: '0', right: '0', width: '100%' })
+  } else if (!lock && lockedScrollY !== null) {
+    const y = lockedScrollY
+    lockedScrollY = null
+    for (const p of ['position', 'top', 'left', 'right', 'width']) body.style.removeProperty(p)
+    window.scrollTo({ top: y, behavior: 'instant' })
+  }
 }
 
 const updateMobileState = () => {
   const lock = isOpen.value && mobileQuery.matches
   document.body.classList.toggle('chatbot-open', lock)
-  syncViewport()
+  lockBody(lock)
+  applyViewport()
 }
 
 watch(isOpen, updateMobileState)
@@ -161,6 +190,8 @@ onUnmounted(() => {
   window.visualViewport?.removeEventListener('resize', syncViewport)
   window.visualViewport?.removeEventListener('scroll', syncViewport)
   mobileQuery.removeEventListener('change', updateMobileState)
+  cancelAnimationFrame(frame)
+  lockBody(false)
   document.body.classList.remove('chatbot-open')
 })
 </script>
@@ -189,6 +220,29 @@ onUnmounted(() => {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
+}
+
+.chatbot-backdrop {
+  display: none;
+}
+
+/* Open/close: fade + small lift (uses `translate`, so the window's own transform is kept) */
+.chat-pop-enter-active,
+.chat-pop-leave-active {
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+.chat-pop-enter-from,
+.chat-pop-leave-to {
+  opacity: 0;
+  translate: 0 12px;
+}
+.chat-fade-enter-active,
+.chat-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.chat-fade-enter-from,
+.chat-fade-leave-to {
+  opacity: 0;
 }
 
 .chatbot-header {
@@ -350,6 +404,27 @@ onUnmounted(() => {
     box-shadow: none;
     border: none;
     z-index: 1100;
+    background: var(--surface);
+  }
+
+  /* Covers the whole layout viewport, under the keyboard too, so the page never leaks */
+  .chatbot-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    height: 100lvh;
+    background: var(--surface);
+    z-index: 1099;
+    touch-action: none;
+  }
+
+  /* Full screen: just fade, no lift (sliding while the keyboard moves looks shaky) */
+  .chat-pop-enter-from,
+  .chat-pop-leave-to {
+    translate: none;
   }
 
   .chatbot-header {
@@ -397,10 +472,14 @@ onUnmounted(() => {
 
 /* Reduzir movimento para usuários sensíveis */
 @media (prefers-reduced-motion: reduce) {
-  .chatbot-send {
+  .chatbot-send,
+  .chat-pop-enter-active,
+  .chat-pop-leave-active,
+  .chat-fade-enter-active,
+  .chat-fade-leave-active {
     transition: none;
   }
-  
+
   .chatbot-send:hover:not(:disabled) {
     transform: none;
   }

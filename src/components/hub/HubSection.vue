@@ -631,6 +631,16 @@ defineExpose({ select })
   .world {
     height: 70vh;
     min-height: 420px;
+    /* The island starts below the intro so its labels don't cover the text */
+    --stage-top: 112px;
+  }
+  .stage,
+  .label {
+    top: var(--stage-top);
+  }
+  .stage {
+    height: calc(100% - var(--stage-top));
+    bottom: auto;
   }
   .intro {
     left: 18px;
