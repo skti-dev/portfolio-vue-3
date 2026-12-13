@@ -129,7 +129,11 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
       viewProject: "Ver Projeto",
     },
     footer: {
-      copyright: "Portfólio de Augusto Seabra",
+      copyright: "Augusto Seabra. Todos os direitos reservados.",
+      tagline: "Desenvolvedor FullStack e de IA. Projetos abertos pra usar, estudar e adaptar.",
+      navigate: "Navegação",
+      connect: "Contato",
+      backToTop: "Voltar ao topo",
     },
     hub: {
       title: "Explore a ilha.",
@@ -322,7 +326,11 @@ Freelance: full projects directly with clients and landing pages for marketing a
       viewProject: "View Project",
     },
     footer: {
-      copyright: "Portfolio of Augusto Seabra",
+      copyright: "Augusto Seabra. All rights reserved.",
+      tagline: "FullStack and AI developer. Open projects to use, study and adapt.",
+      navigate: "Navigate",
+      connect: "Connect",
+      backToTop: "Back to top",
     },
     hub: {
       title: "Explore the island.",

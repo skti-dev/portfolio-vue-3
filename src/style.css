@@ -38,40 +38,61 @@
   color-scheme: dark;
 }
 
-/* Dark header: solid near-black bar with a thin brand line, instead of the
-   bright gradient that clashes with the dark page */
+/* Dark header: translucent bar in the page's own tone (no hard contrast
+   against the dark page), brand color only on the logo and active state */
 [data-theme="dark"] .header {
-  background: #0d1017;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 18px rgba(0, 0, 0, 0.45);
+  background: rgba(17, 20, 28, 0.82);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
-[data-theme="dark"] .header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(to right, #C06C84, #6C5B7B, #355C7D);
+[data-theme="dark"] .logo {
+  background: linear-gradient(90deg, #e48fa8, #a796c9 55%, #8db4d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 [data-theme="dark"] .nav-links a {
-  color: #e7e9f0;
+  color: #a2a8ba;
+  transition: color 0.2s ease;
 }
 [data-theme="dark"] .nav-links a:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+[data-theme="dark"] .nav-links li:nth-child(-n+2) a.router-link-exact-active {
+  color: #ffffff;
 }
 [data-theme="dark"] .language-btn {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e7e9f0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a2a8ba;
+  border-radius: 6px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
-[data-theme="dark"] .language-btn.active,
 [data-theme="dark"] .language-btn:hover {
-  background: rgba(228, 143, 168, 0.22);
   color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+}
+[data-theme="dark"] .language-btn.active {
+  color: #ffffff;
+  border-color: rgba(228, 143, 168, 0.55);
+  background: rgba(228, 143, 168, 0.12);
+}
+@media (min-width: 768px) {
+  [data-theme="dark"] .nav-links li:nth-child(-n+2) a.router-link-exact-active {
+    box-shadow: inset 0 -2px 0 #e48fa8;
+    padding-bottom: 4px;
+  }
 }
 @media (max-width: 767px) {
   [data-theme="dark"] .nav-links {
-    background: #0d1017;
+    background: #11141c;
+  }
+  [data-theme="dark"] .nav-links a {
+    color: #e7e9f0;
   }
 }
 
@@ -508,14 +529,7 @@ body.mobile-menu-open {
   opacity: 0.9;
 }
 
-/* Footer */
-.footer {
-  background: #0a0b0f;
-  color: white;
-  text-align: center;
-  padding: 1.5rem 0;
-  font-size: 0.9rem;
-}
+/* Footer styles live in components/Footer.vue */
 
 /* Chatbot Styles */
 .chatbot-container {
