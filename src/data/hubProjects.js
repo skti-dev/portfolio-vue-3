@@ -1,6 +1,7 @@
 // Curated projects shown on the hub island.
 // ease: 1 = opens in the browser, 2 = runs with an API key, 3 = download & install, 4 = code to study
-// progress: how complete the project is, 0-100 (shown as a bar).
+// progress: how complete the project is, 0-100 (shown as a bar). Rule: working and
+// nothing pending = 100; below that only for a concrete gap (in progress, incomplete, experiment).
 //
 // Order inside each place = best first: live demo, then the most complete and
 // working projects, then the easiest to run; studies and work in progress last.
@@ -23,7 +24,7 @@ export const districts = {
           en: "Cloudflare Worker with a 5-minute cron, KV and a query endpoint.",
         },
         ease: 2,
-        progress: 90,
+        progress: 100,
         links: [code("weather-cloudflare-worker")],
       },
       {
@@ -71,7 +72,7 @@ export const districts = {
           en: "Telegram and web bots that answer from a knowledge base. Easy to adapt.",
         },
         ease: 1, // web demo on Streamlit Cloud (needs GROQ_API_KEY in the app's secrets)
-        progress: 95,
+        progress: 100,
         links: [
           demo("https://skti-dev-python-chatbot.streamlit.app/"),
           code("python-chatbot", "web"),
@@ -86,7 +87,7 @@ export const districts = {
           en: "Paste a URL and get an AI summary, with guardrails and chat about the article.",
         },
         ease: 2,
-        progress: 90,
+        progress: 100,
         links: [code("website-summary")],
       },
       {
@@ -97,7 +98,7 @@ export const districts = {
           en: "Clash of Clans assistant: send a screenshot and get strategies.",
         },
         ease: 2,
-        progress: 85,
+        progress: 100,
         links: [code("coc-insights")],
       },
       {
