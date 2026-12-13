@@ -1,6 +1,7 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { usePortfolioData } from "./usePortfolioData";
+import { districts } from "@/data/hubProjects.js";
 
 const formatPhone = (digits) =>
   digits.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/, "+$1 ($2) $3-$4");
@@ -30,6 +31,22 @@ export function useChatAPI(apiBaseUrl) {
     };
   };
 
+  // The hub renders projects in a 3D scene, so their details aren't in the DOM text.
+  const getProjectsSection = () => {
+    const isPt = locale.value !== "en";
+    const lang = isPt ? "pt" : "en";
+    const lines = Object.values(districts).flatMap((d) =>
+      d.projects.map(
+        (p) =>
+          `- ${p.title}: ${p.desc[lang]} (${t("hub.ease." + p.ease)}, ${t("hub.status." + p.status)}) ${p.links.map((l) => l.url).join(" ")}`
+      )
+    );
+    return {
+      section: isPt ? "Projetos open source" : "Open source projects",
+      content: lines.join("\n"),
+    };
+  };
+
   const getPageContext = () => {
     try {
       const sections = document.querySelectorAll("[data-section], .section");
@@ -50,6 +67,7 @@ export function useChatAPI(apiBaseUrl) {
         })
         .filter((item) => item.content.length > 0);
 
+      content.unshift(getProjectsSection());
       content.unshift(getContactSection());
 
       return {
