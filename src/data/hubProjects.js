@@ -168,7 +168,7 @@ export const districts = {
         title: "Pokédex",
         desc: { pt: "Pokédex em Angular.", en: "Pokédex in Angular." },
         ease: 1,
-        progress: 90,
+        progress: 100,
         links: [demo("https://skti-dev.github.io/pokedex-angular/"), code("pokedex-angular")],
       },
       {
@@ -179,7 +179,7 @@ export const districts = {
           en: "Gamified BNCC quiz app, with an API and an AI question generator.",
         },
         ease: 3,
-        progress: 85,
+        progress: 100,
         links: [
           code("bncc-frontend", "app"),
           code("bncc-backend", "api"),
