@@ -16,12 +16,12 @@
           :key="id"
           :ref="(el) => (labelEls[id] = el)"
           class="label"
-          :class="{ on: selected === id }"
+          :class="{ on: selected === id, premium: id === 'valise' }"
           type="button"
           @click="select(id)"
           @mouseenter="islandRef?.setActive(id)"
           @mouseleave="islandRef?.setActive(selected)"
-        >{{ $t('hub.places.' + id + '.label') }}</button>
+        ><CrownIcon v-if="id === 'valise'" />{{ $t('hub.places.' + id + '.label') }}</button>
 
         <div class="tools">
           <button type="button" :aria-label="$t('hub.zoomIn')" @click="islandRef?.zoom(1.2)">+</button>
@@ -48,8 +48,8 @@
           <h2>{{ $t('hub.panel.title') }}</h2>
           <p class="muted">{{ $t('hub.panel.text') }}</p>
           <div class="place-list">
-            <button v-for="id in places" :key="id" type="button" class="place" @click="select(id)" @mouseenter="islandRef?.setActive(id)" @mouseleave="islandRef?.setActive(selected)">
-              <span class="place-name">{{ $t('hub.places.' + id + '.label') }}</span>
+            <button v-for="id in places" :key="id" type="button" class="place" :class="{ premium: id === 'valise' }" @click="select(id)" @mouseenter="islandRef?.setActive(id)" @mouseleave="islandRef?.setActive(selected)">
+              <span class="place-name"><CrownIcon v-if="id === 'valise'" />{{ $t('hub.places.' + id + '.label') }}</span>
               <span class="place-hint">{{ $t('hub.places.' + id + '.hint') }}</span>
             </button>
           </div>
@@ -67,7 +67,11 @@
               <span class="pill">{{ $t('hub.status.' + p.status) }}</span>
             </div>
             <div class="links">
-              <a v-for="l in p.links" :key="l.url" :href="l.url" target="_blank" rel="noopener noreferrer" class="link" :class="{ primary: l.kind === 'demo' }">{{ $t('hub.links.' + l.kind) }}</a>
+              <a v-for="l in p.links" :key="l.url" :href="l.url" target="_blank" rel="noopener noreferrer" class="link" :class="{ primary: l.kind === 'demo' }">
+                <PlayIcon v-if="l.kind === 'demo'" />
+                <GithubIcon v-else />
+                {{ linkLabel(l) }}
+              </a>
             </div>
           </article>
         </template>
@@ -86,10 +90,10 @@
 
         <template v-else-if="selected === 'valise'">
           <button type="button" class="back" @click="select(null)">← {{ $t('hub.panel.back') }}</button>
-          <span class="pill paid">{{ $t('hub.valise.badge') }}</span>
+          <span class="pill premium"><CrownIcon />{{ $t('hub.valise.badge') }}</span>
           <h2>Valise</h2>
           <p class="muted">{{ $t('hub.valise.text') }}</p>
-          <a class="cta dark" :href="valise.url" target="_blank" rel="noopener noreferrer">{{ $t('hub.valise.cta') }}</a>
+          <a class="cta premium" :href="valise.url" target="_blank" rel="noopener noreferrer">{{ $t('hub.valise.cta') }}</a>
         </template>
       </aside>
     </div>
@@ -97,7 +101,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HubLoader from './HubLoader.vue'
 import { useTheme } from '@/composables/useTheme'
@@ -105,6 +109,19 @@ import { districts, places, support, valise } from '@/data/hubProjects.js'
 
 const { t, locale } = useI18n()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
+
+// Two kinds of link: the live demo, or the code (named by part when there are several repos)
+const linkLabel = (l) =>
+  l.kind === 'demo' ? t('hub.links.demo') : l.part ? t('hub.links.codePart', { part: t('hub.parts.' + l.part) }) : t('hub.links.code')
+
+const icon = (viewBox, d, attrs = { fill: 'currentColor' }) => () =>
+  h('svg', { width: 14, height: 14, viewBox, 'aria-hidden': 'true', class: 'icon', ...attrs }, [h('path', { d })])
+const CrownIcon = icon('0 0 24 24', 'M2.5 7.5 7 11l5-7 5 7 4.5-3.5L19.5 19h-15z')
+const PlayIcon = icon('0 0 24 24', 'M7 4.5v15l12.5-7.5z')
+const GithubIcon = icon(
+  '0 0 16 16',
+  'M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z'
+)
 
 const stage = ref(null)
 const labelEls = {} // plain object: the island moves these elements every frame
@@ -191,6 +208,10 @@ defineExpose({ select })
 
 <style scoped>
 .hub {
+  --premium: #f2c230;
+  --premium-strong: #e0a800;
+  --premium-soft: rgba(242, 194, 48, 0.14);
+  --on-premium: #2b2100;
   position: relative;
   padding: 96px 16px 40px;
   background: var(--bg);
@@ -431,16 +452,22 @@ defineExpose({ select })
   color: var(--on-primary);
   font-weight: 600;
 }
-.pill.paid {
+.pill.premium {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border-color: transparent;
-  background: var(--primary-gradient);
-  color: #ffffff;
+  background: var(--premium);
+  color: var(--on-premium);
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .link {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 36px;
   padding: 0 12px;
   border-radius: 999px;
@@ -471,6 +498,50 @@ defineExpose({ select })
 .cta.dark {
   background: var(--primary-color);
   color: var(--on-primary);
+}
+.cta.premium {
+  background: var(--premium);
+  color: var(--on-premium);
+}
+.cta.premium:hover {
+  background: var(--premium-strong);
+}
+/* Valise: premium gold with a crown */
+.label.premium,
+.place.premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.label.premium {
+  border-color: var(--premium);
+  background: var(--premium);
+  color: var(--on-premium);
+}
+.label.premium.on,
+.label.premium:hover {
+  border-color: var(--premium-strong);
+  background: var(--premium-strong);
+  color: var(--on-premium);
+}
+.place.premium {
+  display: flex;
+  border-color: var(--premium);
+  background: var(--premium-soft);
+}
+.place.premium:hover {
+  border-color: var(--premium-strong);
+}
+.place.premium .place-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.place.premium .place-name .icon {
+  color: var(--premium-strong);
+}
+.icon {
+  flex: none;
 }
 .cta.outline {
   border: 1px solid var(--primary-color);

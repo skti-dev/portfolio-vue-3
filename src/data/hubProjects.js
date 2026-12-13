@@ -1,12 +1,31 @@
 // Curated projects shown on the hub island.
 // ease: 1 = opens in the browser, 2 = runs with an API key, 3 = download & install, 4 = code to study
 // status keys map to hub.status.* in i18n.
+//
+// Order inside each place = best first: live demo, then the most complete and
+// working projects, then the easiest to run; studies and work in progress last.
+//
+// links: { kind: "demo", url } opens the live app; { kind: "code", url, part? } opens a repo.
+// `part` (hub.parts.* in i18n) names the piece when a project has more than one repo.
 
 const gh = (repo) => `https://github.com/skti-dev/${repo}`;
+const demo = (url) => ({ kind: "demo", url });
+const code = (repo, part) => ({ kind: "code", url: gh(repo), ...(part && { part }) });
 
 export const districts = {
   sis: {
     projects: [
+      {
+        id: "weather",
+        title: "Weather Worker",
+        desc: {
+          pt: "Cloudflare Worker com cron a cada 5 minutos, KV e endpoint de consulta.",
+          en: "Cloudflare Worker with a 5-minute cron, KV and a query endpoint.",
+        },
+        ease: 2,
+        status: "example",
+        links: [code("weather-cloudflare-worker")],
+      },
       {
         id: "aurea",
         title: "Aurea",
@@ -16,7 +35,7 @@ export const districts = {
         },
         ease: 4,
         status: "wip",
-        links: [{ kind: "repo", url: gh("aurea-ecossytem") }],
+        links: [code("aurea-ecossytem")],
       },
       {
         id: "oficina",
@@ -27,10 +46,7 @@ export const districts = {
         },
         ease: 4,
         status: "wip",
-        links: [
-          { kind: "app", url: gh("oficina-app-frontend") },
-          { kind: "api", url: gh("oficina-app-backend") },
-        ],
+        links: [code("oficina-app-frontend", "app"), code("oficina-app-backend", "api")],
       },
       {
         id: "ecommerce",
@@ -41,21 +57,7 @@ export const districts = {
         },
         ease: 4,
         status: "incomplete",
-        links: [
-          { kind: "front", url: gh("ecommerce-frontend") },
-          { kind: "back", url: gh("ecommerce-backend") },
-        ],
-      },
-      {
-        id: "weather",
-        title: "Weather Worker",
-        desc: {
-          pt: "Cloudflare Worker com cron a cada 5 minutos, KV e endpoint de consulta.",
-          en: "Cloudflare Worker with a 5-minute cron, KV and a query endpoint.",
-        },
-        ease: 2,
-        status: "example",
-        links: [{ kind: "repo", url: gh("weather-cloudflare-worker") }],
+        links: [code("ecommerce-frontend", "front"), code("ecommerce-backend", "back")],
       },
     ],
   },
@@ -68,12 +70,12 @@ export const districts = {
           pt: "Bots de Telegram e web que respondem a partir de uma base de conhecimento. Fácil de adaptar.",
           en: "Telegram and web bots that answer from a knowledge base. Easy to adapt.",
         },
-        ease: 2, // demo offline: needs a Groq key and a current model
-        status: "incomplete",
+        ease: 1, // web demo on Streamlit Cloud (needs GROQ_API_KEY in the app's secrets)
+        status: "working",
         links: [
-          { kind: "demo", url: "https://skti-dev-python-chatbot.streamlit.app/" },
-          { kind: "web", url: gh("python-chatbot") },
-          { kind: "telegram", url: gh("python-telegram-bot") },
+          demo("https://skti-dev-python-chatbot.streamlit.app/"),
+          code("python-chatbot", "web"),
+          code("python-telegram-bot", "telegram"),
         ],
       },
       {
@@ -85,7 +87,7 @@ export const districts = {
         },
         ease: 2,
         status: "working",
-        links: [{ kind: "repo", url: gh("website-summary") }],
+        links: [code("website-summary")],
       },
       {
         id: "coc",
@@ -96,7 +98,7 @@ export const districts = {
         },
         ease: 2,
         status: "working",
-        links: [{ kind: "repo", url: gh("coc-insights") }],
+        links: [code("coc-insights")],
       },
       {
         id: "cars",
@@ -107,33 +109,22 @@ export const districts = {
         },
         ease: 3, // no API key needed; download the model and run
         status: "experiment",
-        links: [{ kind: "repo", url: gh("identificacao-de-carros") }],
+        links: [code("identificacao-de-carros")],
       },
     ],
   },
   jog: {
     projects: [
       {
-        id: "fronteira",
-        title: "Fronteira Partida",
+        id: "jsgame",
+        title: "Jogo em JavaScript",
         desc: {
-          pt: "Mod de aventura para Minecraft (Fabric) com chefes únicos, segredos e história.",
-          en: "Minecraft adventure mod (Fabric) with unique bosses, secrets and a story.",
+          pt: "Jogo de pular canos feito só com JavaScript puro: pontuação, velocidade crescente e ranking.",
+          en: "Pipe-jumping game in plain JavaScript: score, increasing speed and a local ranking.",
         },
-        ease: 3,
-        status: "wip",
-        links: [{ kind: "repo", url: gh("Fronteira-Mod") }],
-      },
-      {
-        id: "nomad",
-        title: "Mods do Nomad Drive",
-        desc: {
-          pt: "Mods BepInEx feitos para co-op, publicados no Nexus.",
-          en: "BepInEx mods made for co-op, published on Nexus.",
-        },
-        ease: 3,
+        ease: 1,
         status: "working",
-        links: [{ kind: "repo", url: gh("Nomad-Drive-mods") }],
+        links: [demo("https://skti-dev.github.io/vanilla-js-game/"), code("vanilla-js-game")],
       },
       {
         id: "skate",
@@ -144,29 +135,42 @@ export const districts = {
         },
         ease: 1,
         status: "working",
-        links: [
-          { kind: "demo", url: "https://skate-dice.vercel.app/" },
-          { kind: "repo", url: gh("skate-dice") },
-        ],
+        links: [demo("https://skate-dice.vercel.app/"), code("skate-dice")],
       },
       {
-        id: "jsgame",
-        title: "Jogo em JavaScript",
+        id: "nomad",
+        title: "Mods do Nomad Drive",
         desc: {
-          pt: "Jogo de navegador feito só com JavaScript puro.",
-          en: "Browser game made with plain JavaScript.",
+          pt: "Mods BepInEx feitos para co-op, publicados no Nexus.",
+          en: "BepInEx mods made for co-op, published on Nexus.",
         },
-        ease: 1,
+        ease: 3,
         status: "working",
-        links: [
-          { kind: "demo", url: "https://skti-dev.github.io/vanilla-js-game/" },
-          { kind: "repo", url: gh("vanilla-js-game") },
-        ],
+        links: [code("Nomad-Drive-mods")],
+      },
+      {
+        id: "fronteira",
+        title: "Fronteira Partida",
+        desc: {
+          pt: "Mod de aventura para Minecraft (Fabric) com chefes únicos, segredos e história.",
+          en: "Minecraft adventure mod (Fabric) with unique bosses, secrets and a story.",
+        },
+        ease: 3,
+        status: "wip",
+        links: [code("Fronteira-Mod")],
       },
     ],
   },
   edu: {
     projects: [
+      {
+        id: "pokedex",
+        title: "Pokédex",
+        desc: { pt: "Pokédex em Angular.", en: "Pokédex in Angular." },
+        ease: 1,
+        status: "study",
+        links: [demo("https://skti-dev.github.io/pokedex-angular/"), code("pokedex-angular")],
+      },
       {
         id: "bncc",
         title: "Suíte BNCC",
@@ -177,20 +181,9 @@ export const districts = {
         ease: 3,
         status: "working",
         links: [
-          { kind: "app", url: gh("bncc-frontend") },
-          { kind: "api", url: gh("bncc-backend") },
-          { kind: "generator", url: gh("question-generator") },
-        ],
-      },
-      {
-        id: "pokedex",
-        title: "Pokédex",
-        desc: { pt: "Pokédex em Angular.", en: "Pokédex in Angular." },
-        ease: 1,
-        status: "study",
-        links: [
-          { kind: "demo", url: "https://skti-dev.github.io/pokedex-angular/" },
-          { kind: "repo", url: gh("pokedex-angular") },
+          code("bncc-frontend", "app"),
+          code("bncc-backend", "api"),
+          code("question-generator", "generator"),
         ],
       },
       {
@@ -199,7 +192,7 @@ export const districts = {
         desc: { pt: "O tutorial do React, feito à mão.", en: "The React tutorial, built by hand." },
         ease: 3, // no live demo yet: clone and run
         status: "study",
-        links: [{ kind: "repo", url: gh("tic-tac-toe-react") }],
+        links: [code("tic-tac-toe-react")],
       },
       {
         id: "cube",
@@ -207,13 +200,14 @@ export const districts = {
         desc: { pt: "Um cubo 3D feito com CSS.", en: "A 3D cube built with CSS." },
         ease: 4, // no live demo yet: open cubo.html locally
         status: "study",
-        links: [{ kind: "repo", url: gh("CSS-Cube") }],
+        links: [code("CSS-Cube")],
       },
     ],
   },
 };
 
-export const places = ["sis", "ia", "jog", "edu", "cafe", "valise"];
+// Valise (premium) comes first; the café closes the list.
+export const places = ["valise", "sis", "ia", "jog", "edu", "cafe"];
 
 export const support = {
   buyMeACoffee: "https://buymeacoffee.com/", // TODO: add username
