@@ -219,23 +219,11 @@ defineExpose({ select })
 
 <style scoped>
 .hub {
-  /* Valise premium: bright yellow on light, softer gold on dark */
-  --premium: #ffd21f;
-  --premium-strong: #f5b800;
-  --premium-soft: #fff1a6;
-  --premium-icon: #b88a00;
-  --on-premium: #2b2100;
   position: relative;
   padding: 96px 16px 40px;
   background: var(--bg);
   font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text-color);
-}
-:global([data-theme='dark']) .hub {
-  --premium: #f2c230;
-  --premium-strong: #e0a800;
-  --premium-soft: rgba(242, 194, 48, 0.14);
-  --premium-icon: #e0a800;
 }
 .anchor {
   position: absolute;

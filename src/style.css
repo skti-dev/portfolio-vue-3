@@ -17,6 +17,12 @@
   /* Hub world */
   --world-sky: #dbe6f0;
   --world-ink: #1f3a52;
+  /* Premium (Valise): bright yellow on light, softer gold on dark */
+  --premium: #ffd21f;
+  --premium-strong: #f5b800;
+  --premium-soft: #fff1a6;
+  --premium-icon: #b88a00;
+  --on-premium: #2b2100;
   color-scheme: light;
 }
 
@@ -35,6 +41,10 @@
   --shadow: rgba(0, 0, 0, 0.35);
   --world-sky: #1a2336;
   --world-ink: #eef1f7;
+  --premium: #f2c230;
+  --premium-strong: #e0a800;
+  --premium-soft: rgba(242, 194, 48, 0.14);
+  --premium-icon: #e0a800;
   color-scheme: dark;
 }
 
