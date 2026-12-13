@@ -178,7 +178,7 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
     chatbot: {
       title: "Assistente Virtual",
       welcome:
-        "Olá! Sou seu assistente virtual. Posso responder dúvidas sobre o portfólio, projetos, certificados e experiências. Como posso ajudar?",
+        "Bem-vindo à ilha! 🏝️ Sou o guia daqui. Me pergunta o que tem em cada canto (Sistemas, IA & Automação, Jogos & Mods, Educação) ou peça uma dica de por onde começar. Também conto sobre a trajetória, as certificações e como falar com o Augusto.",
       placeholder: "Digite sua pergunta...",
       error: "Desculpe, ocorreu um erro. Tente novamente.",
       timeout: "Tempo limite esgotado. Tente novamente.",
@@ -376,7 +376,7 @@ Freelance: full projects directly with clients and landing pages for marketing a
     chatbot: {
       title: "Virtual Assistant",
       welcome:
-        "Hello! I am your virtual assistant. I can answer questions about the portfolio, projects, certificates and experiences. How can I help?",
+        "Welcome to the island! 🏝️ I'm your guide here. Ask me what's in each corner (Systems, AI & Automation, Games & Mods, Education) or for a tip on where to start. I can also tell you about Augusto's background, certifications and how to reach him.",
       placeholder: "Type your question...",
       error: "Sorry, an error occurred. Please try again.",
       timeout: "Request timeout. Please try again.",
