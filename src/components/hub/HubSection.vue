@@ -26,13 +26,20 @@
         <div class="tools">
           <button type="button" :aria-label="$t('hub.zoomIn')" @click="islandRef?.zoom(1.2)">+</button>
           <button type="button" :aria-label="$t('hub.zoomOut')" @click="islandRef?.zoom(1 / 1.2)">−</button>
-          <button type="button" :aria-label="$t(night ? 'hub.day' : 'hub.night')" :aria-pressed="night" @click="toggleNight">
-            <svg v-if="!night" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
-            <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <button type="button" class="wide" :disabled="!ready" @click="playLoader">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 15h18M5 15l1 2M19 15l-1 2" /><circle cx="7.5" cy="19" r="1.5" /><circle cx="16.5" cy="19" r="1.5" /></svg>
+            {{ $t('hub.playLoader') }}
           </button>
         </div>
 
-        <HubLoader v-if="showLoader" :progress="progress" :failed="failed" :leaving="ready && !failed" />
+        <HubLoader
+          v-if="showLoader"
+          :progress="playing ? 1 : progress"
+          :failed="failed"
+          :play="playing"
+          :leaving="leaving"
+          @close="closeLoader"
+        />
       </div>
 
       <aside class="panel" aria-live="polite">
@@ -93,6 +100,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HubLoader from './HubLoader.vue'
+import { useTheme } from '@/composables/useTheme'
 import { districts, places, support, valise } from '@/data/hubProjects.js'
 
 const { t, locale } = useI18n()
@@ -101,7 +109,10 @@ const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
 const stage = ref(null)
 const labelEls = {} // plain object: the island moves these elements every frame
 const selected = ref(null)
-const night = ref(false)
+const { theme } = useTheme()
+const night = computed(() => theme.value === 'dark')
+const playing = ref(false)
+const leaving = ref(false)
 const progress = ref(0.08)
 const ready = ref(false)
 const failed = ref(false)
@@ -114,9 +125,21 @@ function select(id) {
   islandRef.value?.setActive(id)
 }
 
-function toggleNight() {
-  night.value = !night.value
-  islandRef.value?.setNight(night.value)
+watch(night, (v) => islandRef.value?.setNight(v))
+
+// Replay the loading screen so visitors can play with the skater
+function playLoader() {
+  playing.value = true
+  leaving.value = false
+  showLoader.value = true
+}
+
+function closeLoader() {
+  leaving.value = true
+  setTimeout(() => {
+    showLoader.value = false
+    playing.value = false
+  }, 500)
 }
 
 const bubbleTexts = () => ({ jog: 'ON', ia: t('hub.bubbles.ia'), edu: t('hub.bubbles.edu') })
@@ -137,11 +160,15 @@ onMounted(async () => {
         const wait = Math.max(0, 1400 - (performance.now() - started))
         setTimeout(() => {
           ready.value = true
-          setTimeout(() => (showLoader.value = false), 550)
+          leaving.value = true
+          setTimeout(() => {
+            if (!playing.value) showLoader.value = false
+          }, 550)
         }, wait)
       },
     })
     islandRef.value = island
+    island.setNight(night.value)
     progress.value = 0.85
   } catch (err) {
     console.error('Hub island failed to start:', err)
@@ -166,9 +193,9 @@ defineExpose({ select })
 .hub {
   position: relative;
   padding: 96px 16px 40px;
-  background: #ffffff;
+  background: var(--bg);
   font-family: Inter, 'Segoe UI', system-ui, sans-serif;
-  color: #111111;
+  color: var(--text-color);
 }
 .anchor {
   position: absolute;
@@ -190,11 +217,8 @@ defineExpose({ select })
   min-height: 480px;
   border-radius: 28px;
   overflow: hidden;
-  background: #cbe9f7;
+  background: var(--world-sky);
   transition: background 0.6s ease;
-}
-.world.night {
-  background: #18213b;
 }
 .stage {
   position: absolute;
@@ -206,8 +230,8 @@ defineExpose({ select })
 .stage :deep(.hub-bubble) {
   padding: 6px 12px;
   border-radius: 8px;
-  background: #111111;
-  color: #ffffff;
+  background: var(--text-color);
+  color: var(--surface);
   font: 700 15px/1 ui-monospace, Menlo, monospace;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -217,7 +241,7 @@ defineExpose({ select })
 }
 .stage :deep(.hub-bubble[data-place='edu']) {
   background: #f2c46d;
-  color: #111111;
+  color: var(--text-color);
 }
 .intro {
   position: absolute;
@@ -225,11 +249,8 @@ defineExpose({ select })
   top: 24px;
   max-width: 380px;
   pointer-events: none;
-  color: #10324a;
+  color: var(--world-ink);
   transition: color 0.6s ease;
-}
-.night .intro {
-  color: #f2f4f8;
 }
 .intro h1 {
   margin: 0;
@@ -250,10 +271,10 @@ defineExpose({ select })
   z-index: 2;
   min-height: 40px;
   padding: 0 14px;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--surface);
   border-radius: 999px;
-  background: #ffffff;
-  color: #111111;
+  background: var(--surface);
+  color: var(--text-color);
   font: 600 13px/1 Inter, system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
@@ -262,9 +283,9 @@ defineExpose({ select })
 }
 .label.on,
 .label:hover {
-  border-color: #111111;
-  background: #111111;
-  color: #ffffff;
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--on-primary);
 }
 .tools {
   position: absolute;
@@ -275,12 +296,12 @@ defineExpose({ select })
   gap: 8px;
 }
 .tools button {
-  width: 44px;
+  min-width: 44px;
   height: 44px;
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
-  color: #111111;
+  background: var(--surface);
+  color: var(--text-color);
   font-size: 20px;
   display: flex;
   align-items: center;
@@ -288,11 +309,20 @@ defineExpose({ select })
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
+.tools button.wide {
+  gap: 8px;
+  padding: 0 16px;
+  font: 600 13px/1 Inter, system-ui, sans-serif;
+}
+.tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 .panel {
   flex: 1 1 340px;
   min-width: 0;
   border-radius: 28px;
-  background: #f4f3ef;
+  background: var(--background-secondary);
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -313,11 +343,11 @@ defineExpose({ select })
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #555555;
+  color: var(--text-muted);
 }
 .muted {
   margin: 0;
-  color: #4a4a4a;
+  color: var(--text-muted);
 }
 .place-list {
   display: flex;
@@ -331,32 +361,32 @@ defineExpose({ select })
   gap: 12px;
   min-height: 48px;
   padding: 0 16px;
-  border: 1px solid #dddad2;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #ffffff;
-  color: #111111;
+  background: var(--surface);
+  color: var(--text-color);
   text-align: left;
   cursor: pointer;
   font: inherit;
 }
 .place:hover {
-  border-color: #111111;
+  border-color: var(--primary-color);
 }
 .place-name {
   font-weight: 600;
 }
 .place-hint {
   font-size: 13px;
-  color: #555555;
+  color: var(--text-muted);
 }
 .back {
   align-self: flex-start;
   min-height: 40px;
   padding: 0 14px;
-  border: 1px solid #dddad2;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #ffffff;
-  color: #111111;
+  background: var(--surface);
+  color: var(--text-color);
   cursor: pointer;
   font: inherit;
 }
@@ -366,17 +396,17 @@ defineExpose({ select })
   gap: 8px;
   padding: 16px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
 }
 .card p {
   margin: 0;
   font-size: 14px;
-  color: #4a4a4a;
+  color: var(--text-muted);
 }
 .card-title {
   font-weight: 700;
   font-size: 17px;
-  color: #111111;
+  color: var(--text-color);
   text-decoration: none;
 }
 .card-title:hover {
@@ -391,21 +421,21 @@ defineExpose({ select })
 .pill {
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid #d4d4d0;
+  border: 1px solid var(--border);
   font-size: 12px;
-  color: #333333;
+  color: var(--text-muted);
 }
 .pill.dark {
-  border-color: #111111;
-  background: #111111;
-  color: #ffffff;
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--on-primary);
   font-weight: 600;
 }
 .pill.paid {
   align-self: flex-start;
-  border-color: #111111;
-  background: #111111;
-  color: #f6e7b8;
+  border-color: transparent;
+  background: var(--primary-gradient);
+  color: #ffffff;
   font-weight: 700;
 }
 .link {
@@ -414,16 +444,16 @@ defineExpose({ select })
   min-height: 36px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid #111111;
-  color: #111111;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 }
 .link:hover,
 .link.primary {
-  background: #111111;
-  color: #ffffff;
+  background: var(--primary-color);
+  color: var(--on-primary);
 }
 .cta {
   display: flex;
@@ -435,16 +465,16 @@ defineExpose({ select })
   text-decoration: none;
 }
 .cta.red {
-  background: #d9472b;
-  color: #ffffff;
+  background: var(--secondary-color);
+  color: var(--on-primary);
 }
 .cta.dark {
-  background: #111111;
-  color: #ffffff;
+  background: var(--primary-color);
+  color: var(--on-primary);
 }
 .cta.outline {
-  border: 1px solid #111111;
-  color: #111111;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
 }
 .pix {
   display: flex;
@@ -452,7 +482,7 @@ defineExpose({ select })
   gap: 4px;
   padding: 14px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
 }
 @media (max-width: 720px) {
   .hub {
@@ -466,7 +496,16 @@ defineExpose({ select })
     left: 18px;
     top: 16px;
   }
-  .panel {
+  .tools button.wide {
+  gap: 8px;
+  padding: 0 16px;
+  font: 600 13px/1 Inter, system-ui, sans-serif;
+}
+.tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.panel {
     max-height: none;
   }
   .label {

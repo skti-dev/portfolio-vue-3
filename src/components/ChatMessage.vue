@@ -95,13 +95,13 @@ const formatTimestamp = (timestamp) => {
 
 .user-message .message-content {
   background: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   border-radius: 1rem 0.25rem 1rem 1rem;
 }
 
 .bot-message .message-content {
-  background: #f1f3f4;
-  color: #333;
+  background: var(--background-secondary);
+  color: var(--text-color);
   border-radius: 0.25rem 1rem 1rem 1rem;
 }
 

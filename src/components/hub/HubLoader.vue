@@ -16,8 +16,8 @@
       >
         <g :key="'j' + count" :class="['rider', count ? 'jump ' + trickClass : 'roll']">
           <g class="body">
-            <rect x="9" y="1" width="6" height="1" fill="#D9472B" />
-            <rect x="8" y="2" width="9" height="1" fill="#D9472B" />
+            <rect x="9" y="1" width="6" height="1" fill="#C06C84" />
+            <rect x="8" y="2" width="9" height="1" fill="#C06C84" />
             <rect x="9" y="3" width="6" height="4" fill="#F2C29B" />
             <rect x="13" y="4" width="1" height="1" fill="#2A2C31" />
             <rect x="8" y="7" width="8" height="5" fill="#355C7D" />
@@ -44,11 +44,14 @@
     </div>
 
     <p class="status">{{ statusText }}</p>
-    <div class="bar" aria-hidden="true"><div class="fill" :style="{ width: Math.round(progress * 100) + '%' }"></div></div>
+    <div v-if="!play" class="bar" aria-hidden="true"><div class="fill" :style="{ width: Math.round(progress * 100) + '%' }"></div></div>
     <p class="hint">
       {{ $t('hub.loader.hint') }}
       <span v-if="count" class="count">· {{ $t('hub.loader.tricks', { n: count }) }}</span>
     </p>
+    <button v-if="play" type="button" class="close" @pointerdown.stop @click.stop="$emit('close')">
+      {{ $t('hub.loader.back') }}
+    </button>
   </div>
 </template>
 
@@ -60,7 +63,9 @@ const props = defineProps({
   progress: { type: Number, default: 0 },
   failed: { type: Boolean, default: false },
   leaving: { type: Boolean, default: false },
+  play: { type: Boolean, default: false },
 })
+defineEmits(['close'])
 
 const { t } = useI18n()
 
@@ -87,6 +92,7 @@ function trick() {
 }
 
 const statusText = computed(() => {
+  if (props.play) return t('hub.loader.playTitle')
   if (props.failed) return t('hub.loader.failed')
   if (props.progress < 0.5) return t('hub.loader.step1')
   if (props.progress < 0.9) return t('hub.loader.step2')
@@ -105,8 +111,8 @@ const statusText = computed(() => {
   justify-content: center;
   gap: 14px;
   padding: 24px;
-  background: #cbe9f7;
-  color: #10324a;
+  background: var(--world-sky);
+  color: var(--world-ink);
   cursor: pointer;
   user-select: none;
   transition: opacity 0.5s ease;
@@ -118,7 +124,7 @@ const statusText = computed(() => {
 .scene {
   position: relative;
   width: min(360px, 80%);
-  height: 170px;
+  height: 200px;
   overflow: hidden;
 }
 .skater {
@@ -155,7 +161,7 @@ const statusText = computed(() => {
   right: 0;
   bottom: 10px;
   height: 4px;
-  background: repeating-linear-gradient(90deg, #10324a 0 18px, transparent 18px 34px);
+  background: repeating-linear-gradient(90deg, currentColor 0 18px, transparent 18px 34px);
   opacity: 0.35;
   animation: ground 0.6s linear infinite;
 }
@@ -167,7 +173,7 @@ const statusText = computed(() => {
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-weight: 800;
   font-size: 22px;
-  color: #d9472b;
+  color: var(--secondary-color);
   white-space: nowrap;
   animation: pop 0.9s ease-out forwards;
 }
@@ -180,19 +186,31 @@ const statusText = computed(() => {
   width: min(280px, 70%);
   height: 8px;
   border-radius: 999px;
-  background: rgba(16, 50, 74, 0.15);
+  background: color-mix(in srgb, currentColor 15%, transparent);
   overflow: hidden;
 }
 .fill {
   height: 100%;
   border-radius: 999px;
-  background: #d9472b;
+  background: var(--primary-gradient);
   transition: width 0.4s ease;
 }
 .hint {
   margin: 0;
   font-size: 13px;
-  color: #35556b;
+  color: var(--world-ink);
+  opacity: 0.75;
+}
+.close {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary-color);
+  color: var(--on-primary);
+  font: 600 14px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
 }
 .count {
   font-weight: 600;

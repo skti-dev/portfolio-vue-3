@@ -182,13 +182,13 @@ onUnmounted(() => {
   height: 500px;
   max-height: calc(100vh - 120px);
   max-height: calc(100dvh - 120px);
-  background: white;
+  background: var(--surface);
   border-radius: 12px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
 }
 
 .chatbot-header {
@@ -251,7 +251,7 @@ onUnmounted(() => {
 
 .chatbot-input {
   padding: 1rem;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border);
 }
 
 .input-form {
@@ -263,21 +263,23 @@ onUnmounted(() => {
 .message-input {
   flex: 1;
   padding: 0.75rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 25px;
   outline: none;
   font-size: 0.9rem;
   transition: border-color 0.2s;
+  background: var(--surface);
+  color: var(--text-color);
 }
 
 .message-input:focus {
-  border-color: var(--primary-gradient);
+  border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(var(--purple-rgb), 0.1);
 }
 
 .message-input:disabled {
   opacity: 0.6;
-  background: #f9fafb;
+  background: var(--background-secondary);
 }
 
 .chatbot-send {
@@ -296,7 +298,7 @@ onUnmounted(() => {
 }
 
 .chatbot-send:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--primary-gradient) 85%, black);
+  filter: brightness(0.92);
   transform: scale(1.05);
 }
 
@@ -385,34 +387,12 @@ onUnmounted(() => {
   }
 }
 
-/* Modo escuro */
-@media (prefers-color-scheme: dark) {
-  .chatbot-window {
-    background: #1f2937;
-    border-color: #374151;
-  }
-  
-  .chatbot-input {
-    border-top-color: #374151;
-  }
-  
-  .message-input {
-    background: #374151;
-    border-color: #4b5563;
-    color: white;
-  }
-  
-  .message-input:disabled {
-    background: #4b5563;
-  }
-  
-  .chatbot-messages::-webkit-scrollbar-track {
-    background: #374151;
-  }
-  
-  .chatbot-messages::-webkit-scrollbar-thumb {
-    background: #6b7280;
-  }
+/* Modo escuro: cores vêm dos tokens do tema; só a barra de rolagem precisa de ajuste */
+:global([data-theme="dark"]) .chatbot-messages::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+:global([data-theme="dark"]) .chatbot-messages::-webkit-scrollbar-thumb {
+  background: var(--border);
 }
 
 /* Reduzir movimento para usuários sensíveis */

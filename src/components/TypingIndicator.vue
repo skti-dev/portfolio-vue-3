@@ -43,8 +43,8 @@
 }
 
 .message-content {
-  background: #f1f3f4;
-  color: #333;
+  background: var(--background-secondary);
+  color: var(--text-color);
   border-radius: 1rem 1rem 1rem 0.25rem;
   padding: 0.75rem 1rem;
   max-width: 80%;

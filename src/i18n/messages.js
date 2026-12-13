@@ -17,6 +17,8 @@ export const messages = {
       about: "Sobre",
       projects: "Projetos",
       contact: "Contato",
+      toDark: "Ativar modo escuro",
+      toLight: "Ativar modo claro",
     },
     hero: {
       greeting: "Olá, eu sou",
@@ -134,7 +136,7 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
       subtitle: "Clique num lugar pra ver os projetos. Arraste pra girar.",
       zoomIn: "Aproximar",
       zoomOut: "Afastar",
-      night: "Modo noite",
+      playLoader: "Brincar de skate",
       day: "Modo dia",
       panel: {
         kicker: "Projetos abertos",
@@ -164,6 +166,8 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
         failed: "Seu navegador não conseguiu abrir o 3D. Use a lista ao lado.",
         hint: "Clique pra ele mandar uma manobra",
         tricks: "{n} manobras",
+        playTitle: "Modo livre: manda ver nas manobras",
+        back: "Voltar pra ilha",
       },
     },
     chatbot: {
@@ -206,6 +210,8 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
       about: "About",
       projects: "Projects",
       contact: "Contact",
+      toDark: "Switch to dark mode",
+      toLight: "Switch to light mode",
     },
     hero: {
       greeting: "Hello, I am",
@@ -323,7 +329,7 @@ Freelance: full projects directly with clients and landing pages for marketing a
       subtitle: "Click a place to see the projects. Drag to rotate.",
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
-      night: "Night mode",
+      playLoader: "Play skate",
       day: "Day mode",
       panel: {
         kicker: "Open projects",
@@ -353,6 +359,8 @@ Freelance: full projects directly with clients and landing pages for marketing a
         failed: "Your browser couldn't open the 3D view. Use the list beside it.",
         hint: "Click to make him land a trick",
         tricks: "{n} tricks",
+        playTitle: "Free mode: go land some tricks",
+        back: "Back to the island",
       },
     },
     chatbot: {

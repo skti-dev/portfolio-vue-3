@@ -3,11 +3,17 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://skti-dev.github.io/portfolio-vue-3/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://skti-dev.github.io/portfolio-vue-3/profile-image.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://skti-dev.github.io/portfolio-vue-3/sobre</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

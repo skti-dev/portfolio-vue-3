@@ -76,7 +76,7 @@ function buildVoxels() {
   put("sis", -7, -4, 8, COLORS.leaf2);
 
   // IA: friendly robot
-  const RB = "#E8ECF2", RH = "#F5F7FA", RA = "#8E7CF0", RD = "#4A5060";
+  const RB = "#E8ECF2", RH = "#F5F7FA", RA = "#8B79B3", RD = "#4A5060";
   [3, 5].forEach((x) => {
     put("ia", x, -6, 2, RD);
     put("ia", x, -6, 3, RD);
@@ -139,7 +139,7 @@ function buildVoxels() {
     for (let y = -2; y <= 2; y++) {
       const wall = Math.abs(x) === 2 || Math.abs(y) === 2;
       for (let z = 3; z <= 7; z++) {
-        if (wall) put("cafe", x, y, z, z === 5 ? "#D9472B" : "#FFFFFF");
+        if (wall) put("cafe", x, y, z, z === 5 ? "#C06C84" : "#FFFFFF");
         else if (z <= 6) put("cafe", x, y, z, z === 6 && x === 0 && y === 0 ? "#C99A6B" : COLORS.coffee);
       }
     }
@@ -173,7 +173,7 @@ function buildVoxels() {
     for (let dy = -2; dy <= 2; dy++) {
       for (let dz = -2; dz <= 3; dz++) {
         const rr = dx * dx + dy * dy + (dz > 0 ? dz * dz * 0.6 : dz * dz * 1.2);
-        if (rr <= 5.2) put("valise", dx, dy, dz, (dx + 10) % 2 ? "#E8543A" : "#F2C46D");
+        if (rr <= 5.2) put("valise", dx, dy, dz, (dx + 10) % 2 ? "#C06C84" : "#F6E3D4");
       }
     }
   }
@@ -354,7 +354,7 @@ export function createIsland(container, opts = {}) {
   // Water: low-poly animated plane
   const waterGeo = new THREE.PlaneGeometry(48, 48, 48, 48);
   waterGeo.rotateX(-Math.PI / 2);
-  const waterMat = new THREE.MeshLambertMaterial({ color: "#4FB3E0", flatShading: true, transparent: true, opacity: 0.92 });
+  const waterMat = new THREE.MeshLambertMaterial({ color: "#6AA8D2", flatShading: true, transparent: true, opacity: 0.92 });
   disposables.push(waterGeo, waterMat);
   const water = new THREE.Mesh(waterGeo, waterMat);
   water.position.y = 0.15;
@@ -620,10 +620,10 @@ export function createIsland(container, opts = {}) {
     },
     setNight(v) {
       night = !!v;
-      hemi.intensity = night ? 0.5 : 1.7;
-      sun.intensity = night ? 0.45 : 2.4;
+      hemi.intensity = night ? 0.85 : 1.7;
+      sun.intensity = night ? 0.8 : 2.4;
       sun.color.set(night ? "#9fb4ff" : "#ffffff");
-      waterMat.color.set(night ? "#2E5C86" : "#4FB3E0");
+      waterMat.color.set(night ? "#2B4766" : "#6AA8D2");
       glassDirty = true;
     },
     zoom(factor) {
