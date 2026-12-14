@@ -4,7 +4,7 @@
 
     <section id="certificados" class="section" data-section="certificates">
       <div class="container">
-        <CertificateSlider />
+        <CertificateList />
       </div>
     </section>
 
@@ -15,7 +15,7 @@
 <script setup>
 import AboutSection from '@/components/sections/AboutSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
-import CertificateSlider from '@/components/CertificateSlider.vue'
+import CertificateList from '@/components/CertificateList.vue'
 import { usePortfolioData } from '@/composables/usePortfolioData'
 
 const { contact } = usePortfolioData()

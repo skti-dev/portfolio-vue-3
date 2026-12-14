@@ -39,10 +39,10 @@ export const messages = {
     certificates: {
       title: "Certificados",
       verify: "Verificar",
-      previous: "Anterior",
-      next: "Próximo",
-      goToSlide: "Ir para slide",
-      icon: "Ícone do certificado",
+      verifyLabel: "Verificar certificado",
+      intro: "Cursos e trilhas concluídos, com link de verificação.",
+      hours: "horas",
+      types: { Trilha: "Trilha", Curso: "Curso" },
     },
     about: {
       downloadResumeLabel: "Baixar currículo em PDF",
@@ -51,6 +51,10 @@ export const messages = {
         "Formado em Tecnologia em Sistemas para Internet pela FIAP (Faculdade de Informática e Administração Paulista) em 16 de dezembro de 2022. Título obtido: Tecnólogo em Sistemas para Internet.",
       downloadResume: "Baixar currículo",
       mainProjects: "Experiência Profissional",
+      experienceIntro:
+        "Mais de 7 anos como desenvolvedor web, com foco em saúde, telecom e educação.",
+      current: "Atual",
+      stack: "Tecnologias",
       mainProjectsText: `Mais de 7 anos como desenvolvedor web, com foco em saúde, telecom e educação.
 
 Konecta Brazil: sistemas de atendimento em PHP e Vue, com chat em tempo real e integrações omnichannel. Reescrevi o k-assist, gateway de IA da empresa, que atende cerca de 50 mil chamadas por dia.
@@ -237,10 +241,10 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
     certificates: {
       title: "Certificates",
       verify: "Verify",
-      previous: "Previous",
-      next: "Next",
-      goToSlide: "Go to slide",
-      icon: "Certificate icon",
+      verifyLabel: "Verify certificate",
+      intro: "Completed courses and learning tracks, each with a verification link.",
+      hours: "hours",
+      types: { Trilha: "Track", Curso: "Course" },
     },
     about: {
       downloadResumeLabel: "Download résumé as PDF",
@@ -249,6 +253,10 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
         "Graduated in Internet Systems Technology from FIAP (Faculdade de Informática e Administração Paulista) on December 16, 2022. Degree earned: Technologist in Internet Systems.",
       downloadResume: "Download résumé",
       mainProjects: "Professional Experience",
+      experienceIntro:
+        "7+ years as a web developer, mostly in healthcare, telecom and education.",
+      current: "Current",
+      stack: "Technologies",
       mainProjectsText: `7+ years as a web developer, mostly in healthcare, telecom and education.
 
 Konecta Brazil: customer service systems in PHP and Vue, with real-time chat and omnichannel integrations. I rewrote k-assist, the company's AI gateway, which handles around 50k calls per day.
