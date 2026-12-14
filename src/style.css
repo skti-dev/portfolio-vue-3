@@ -113,6 +113,12 @@ body,
 }
 
 
+/* iOS Safari zooms in on a quick double tap (buttons, island labels, the
+   loader skater). "manipulation" turns that off but keeps pinch-zoom. */
+html {
+  touch-action: manipulation;
+}
+
 * {
   margin: 0;
   padding: 0;

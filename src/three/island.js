@@ -424,9 +424,14 @@ export function createIsland(container, opts = {}) {
     renderer.domElement.style.width = width + "px";
     renderer.domElement.style.height = height + "px";
     const aspect = width / height;
-    const view = aspect < 1 ? 34 / aspect : Math.max(40, 46 / aspect);
-    camera.left = (-view * aspect) / 2;
-    camera.right = (view * aspect) / 2;
+    // The page can make room for text over the island: --island-scale (>1 shows
+    // more around the island) and --island-shift (fraction of the width to move it right)
+    const css = getComputedStyle(container);
+    const scale = parseFloat(css.getPropertyValue("--island-scale")) || 1;
+    const shift = parseFloat(css.getPropertyValue("--island-shift")) || 0;
+    const view = (aspect < 1 ? 34 / aspect : Math.max(40, 46 / aspect)) * scale;
+    camera.left = (-view * aspect) / 2 - shift * view * aspect;
+    camera.right = (view * aspect) / 2 - shift * view * aspect;
     camera.top = view / 2;
     camera.bottom = -view / 2;
     camera.updateProjectionMatrix();

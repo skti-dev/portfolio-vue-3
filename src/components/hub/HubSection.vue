@@ -2,26 +2,41 @@
   <section id="projetos" class="hub" data-section="hub">
     <div id="inicio" class="anchor" aria-hidden="true"></div>
     <div class="hub-inner">
-      <div class="world" :class="{ night }">
-        <div ref="stage" class="stage"></div>
-
+      <div ref="worldEl" class="world" :class="{ night }">
         <div class="intro">
-          <h1>{{ $t('hub.title') }}</h1>
-          <p>{{ $t('hub.subtitle') }}</p>
+          <h1>{{ $t('hub.name') }}</h1>
+          <p class="role">{{ $t('hub.role') }}</p>
+          <p class="lead">{{ $t('hub.lead') }}</p>
+          <div class="ctas">
+            <a class="cta-btn primary" href="#destaques" @click.prevent="scrollToFeatured">{{ $t('hub.ctaFeatured') }} <span aria-hidden="true">↓</span></a>
+            <a class="cta-btn" :href="resume.url" :download="resume.name" @click="trackResume('hub')">
+              <i class="fas fa-download" aria-hidden="true"></i>{{ $t('hub.resume') }}
+            </a>
+            <a class="cta-btn icon" :href="contact.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a class="cta-btn icon" :href="contact.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          </div>
         </div>
 
-        <button
-          v-for="id in places"
-          v-show="ready"
-          :key="id"
-          :ref="(el) => (labelEls[id] = el)"
-          class="label"
-          :class="{ on: selected === id, premium: id === 'valise' }"
-          type="button"
-          @click="select(id)"
-          @mouseenter="islandRef?.setActive(id)"
-          @mouseleave="islandRef?.setActive(selected)"
-        ><CrownIcon v-if="id === 'valise'" />{{ $t('hub.places.' + id + '.label') }}</button>
+        <div class="stage-area">
+          <div ref="stage" class="stage"></div>
+
+          <button
+            v-for="id in places"
+            v-show="ready"
+            :key="id"
+            :ref="(el) => (labelEls[id] = el)"
+            class="label"
+            :class="{ on: selected === id, premium: id === 'valise' }"
+            type="button"
+            @click="select(id)"
+            @mouseenter="islandRef?.setActive(id)"
+            @mouseleave="islandRef?.setActive(selected)"
+          ><CrownIcon v-if="id === 'valise'" />{{ $t('hub.places.' + id + '.label') }}</button>
+
+          <p v-show="ready && !explored" class="hint">
+            <span aria-hidden="true">👆</span> {{ touch ? $t('hub.hintTouch') : $t('hub.hint') }}
+          </p>
+        </div>
 
         <div class="tools">
           <button type="button" :aria-label="$t('hub.zoomIn')" @click="islandRef?.zoom(1.2)">+</button>
@@ -119,6 +134,8 @@ import { useI18n } from 'vue-i18n'
 import HubLoader from './HubLoader.vue'
 import { useTheme } from '@/composables/useTheme'
 import { districts, places, support, valise } from '@/data/hubProjects.js'
+import { usePortfolioData } from '@/composables/usePortfolioData'
+import { useResume } from '@/composables/useResume'
 
 const { t, locale } = useI18n()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
@@ -163,15 +180,28 @@ const showLoader = ref(true)
 let island = null
 const islandRef = ref(null)
 
+const { contact } = usePortfolioData()
+const { resume, trackResume } = useResume()
+// Touch screens get "tap" instead of "click · drag" in the hint
+const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
+// The hint goes away once the visitor has picked a place
+const explored = ref(false)
+
+function scrollToFeatured() {
+  document.getElementById('destaques')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 const panelEl = ref(null)
+const worldEl = ref(null)
 
 function select(id) {
+  if (id) explored.value = true
   selected.value = id
   islandRef.value?.setActive(id)
   // On narrow screens the panel sits below the island: bring it into view,
   // otherwise tapping a place looks like it does nothing
   const panel = panelEl.value
-  const world = stage.value?.parentElement
+  const world = worldEl.value
   if (id && panel && world && panel.offsetTop > world.offsetTop + 10) {
     requestAnimationFrame(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
@@ -247,7 +277,8 @@ defineExpose({ select })
 <style scoped>
 .hub {
   position: relative;
-  padding: 96px 16px 40px;
+  /* .main-content already clears the fixed header */
+  padding: 20px 16px 40px;
   background: var(--bg);
   font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text-color);
@@ -275,9 +306,19 @@ defineExpose({ select })
   background: var(--world-sky);
   transition: background 0.6s ease;
 }
+.stage-area,
 .stage {
   position: absolute;
   inset: 0;
+}
+/* Wide screens: the intro sits over the left of the island, so the island
+   moves right and shows a bit smaller (read by island.js on resize) */
+.stage {
+  --island-shift: 0.2;
+  --island-scale: 1.2;
+}
+.stage-area {
+  z-index: 1; /* labels stay under the intro text */
 }
 .stage :deep(canvas) {
   cursor: grab;
@@ -302,7 +343,8 @@ defineExpose({ select })
   position: absolute;
   left: 28px;
   top: 24px;
-  max-width: 380px;
+  z-index: 3;
+  max-width: 400px;
   pointer-events: none;
   color: var(--world-ink);
   transition: color 0.6s ease;
@@ -315,9 +357,74 @@ defineExpose({ select })
   line-height: 1;
   letter-spacing: -0.03em;
 }
-.intro p {
-  margin: 10px 0 0;
+.intro .role {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.intro .lead {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  pointer-events: auto;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-color);
+  font: 600 14px/1 Inter, system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.cta-btn:hover {
+  transform: translateY(-1px);
+}
+.cta-btn.primary {
+  background: var(--primary-color);
+  color: var(--on-primary);
+}
+.cta-btn.icon {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
   font-size: 16px;
+}
+.hint {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--text-color);
+  color: var(--surface);
+  font: 600 13px/1.2 Inter, system-ui, sans-serif;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  animation: hint-bob 2.4s ease-in-out infinite;
+}
+@keyframes hint-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
 }
 .label {
   position: absolute;
@@ -635,36 +742,47 @@ defineExpose({ select })
 }
 @media (max-width: 720px) {
   .hub {
-    padding-top: 84px;
+    padding-top: 16px;
   }
+  /* Phone: the intro sits above the island instead of over it, and the
+     island gets a compact fixed area so the page doesn't need much scrolling */
   .world {
-    height: 70vh;
-    min-height: 420px;
-    /* The island starts below the intro so its labels don't cover the text */
-    --stage-top: 112px;
-  }
-  .stage,
-  .label {
-    top: var(--stage-top);
-  }
-  .stage {
-    height: calc(100% - var(--stage-top));
-    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
   }
   .intro {
-    left: 18px;
-    top: 16px;
+    position: static;
+    max-width: none;
+    padding: 20px 18px 0;
   }
-  .tools button.wide {
-  gap: 8px;
-  padding: 0 16px;
-  font: 600 13px/1 Inter, system-ui, sans-serif;
-}
-.tools button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.panel {
+  .intro .role {
+    font-size: 15px;
+  }
+  .intro .lead {
+    font-size: 14px;
+  }
+  .stage {
+    --island-shift: 0;
+    --island-scale: 1;
+  }
+  .stage-area {
+    position: relative;
+    inset: auto;
+    height: 50vh;
+    min-height: 320px;
+    max-height: 440px;
+  }
+  .hint {
+    left: 50%;
+    right: auto;
+    bottom: 76px;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .panel {
     max-height: none;
     scroll-margin-top: 76px;
   }
