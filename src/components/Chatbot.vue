@@ -320,7 +320,7 @@ onUnmounted(() => {
   border: 1px solid var(--border);
   border-radius: 25px;
   outline: none;
-  font-size: 0.9rem;
+  font-size: 16px; /* below 16px iOS zooms in when the field gets focus */
   transition: border-color 0.2s;
   background: var(--surface);
   color: var(--text-color);
