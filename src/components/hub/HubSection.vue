@@ -42,7 +42,7 @@
         />
       </div>
 
-      <aside class="panel" aria-live="polite">
+      <aside ref="panelEl" class="panel" aria-live="polite">
         <template v-if="!selected">
           <span class="kicker">{{ $t('hub.panel.kicker') }}</span>
           <h2>{{ $t('hub.panel.title') }}</h2>
@@ -163,9 +163,18 @@ const showLoader = ref(true)
 let island = null
 const islandRef = ref(null)
 
+const panelEl = ref(null)
+
 function select(id) {
   selected.value = id
   islandRef.value?.setActive(id)
+  // On narrow screens the panel sits below the island: bring it into view,
+  // otherwise tapping a place looks like it does nothing
+  const panel = panelEl.value
+  const world = stage.value?.parentElement
+  if (id && panel && world && panel.offsetTop > world.offsetTop + 10) {
+    requestAnimationFrame(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
 }
 
 watch(night, (v) => islandRef.value?.setNight(v))
@@ -657,6 +666,7 @@ defineExpose({ select })
 }
 .panel {
     max-height: none;
+    scroll-margin-top: 76px;
   }
   .label {
     min-height: 30px;

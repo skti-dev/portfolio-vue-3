@@ -45,11 +45,11 @@ export const messages = {
       icon: "Ícone do certificado",
     },
     about: {
-      downloadDiplomaLabel: "Baixar Diploma Digital",
+      downloadResumeLabel: "Baixar currículo em PDF",
       education: "Formação",
       educationText:
         "Formado em Tecnologia em Sistemas para Internet pela FIAP (Faculdade de Informática e Administração Paulista) em 16 de dezembro de 2022. Título obtido: Tecnólogo em Sistemas para Internet.",
-      downloadDiploma: "Baixar Diploma Digital",
+      downloadResume: "Baixar currículo",
       mainProjects: "Experiência Profissional",
       mainProjectsText: `Mais de 7 anos como desenvolvedor web, com foco em saúde, telecom e educação.
 
@@ -243,11 +243,11 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
       icon: "Certificate icon",
     },
     about: {
-      downloadDiplomaLabel: "Download Digital Diploma",
+      downloadResumeLabel: "Download résumé as PDF",
       education: "Education",
       educationText:
         "Graduated in Internet Systems Technology from FIAP (Faculdade de Informática e Administração Paulista) on December 16, 2022. Degree earned: Technologist in Internet Systems.",
-      downloadDiploma: "Download Digital Diploma",
+      downloadResume: "Download résumé",
       mainProjects: "Professional Experience",
       mainProjectsText: `7+ years as a web developer, mostly in healthcare, telecom and education.
 

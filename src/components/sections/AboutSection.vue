@@ -7,14 +7,16 @@
           <h3>{{ $t('about.education') }}</h3>
           <p>{{ $t('about.educationText') }}</p>
           <div class="education-download">
-            <button 
-              @click="$emit('download-diploma')"
+            <a
+              :href="resume.url"
+              :download="resume.name"
               class="download-link"
-              :aria-label="$t('about.downloadDiplomaLabel')"
+              :aria-label="$t('about.downloadResumeLabel')"
+              @click="trackDownload"
             >
               <i class="fas fa-download" aria-hidden="true"></i>
-              {{ $t('about.downloadDiploma') }}
-            </button>
+              {{ $t('about.downloadResume') }}
+            </a>
           </div>
         </article>
         
@@ -33,7 +35,25 @@
 </template>
 
 <script setup>
-defineEmits(['download-diploma'])
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import resumePt from '@/assets/docs/curriculo-augusto-seabra.pdf'
+import resumeEn from '@/assets/docs/resume-augusto-seabra.pdf'
+
+const { locale } = useI18n()
+
+// Résumé in the site's language: Portuguese when the site is in PT, English otherwise.
+// A plain same-origin link: mobile Chrome rejects JS-built download links
+// (download + target=_blank) with "file wasn't available on site".
+const resume = computed(() =>
+  locale.value === 'pt'
+    ? { url: resumePt, name: 'Currículo - Augusto Seabra.pdf' }
+    : { url: resumeEn, name: 'Resume - Augusto Seabra.pdf' }
+)
+
+const trackDownload = () => {
+  window.gtag?.('event', 'download', { event_category: 'file_download', event_label: 'resume_' + locale.value, value: 1 })
+}
 </script>
 
 <style scoped>
