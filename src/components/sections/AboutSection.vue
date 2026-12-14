@@ -14,7 +14,7 @@
               :download="resume.name"
               class="download-link"
               :aria-label="$t('about.downloadResumeLabel')"
-              @click="trackDownload"
+              @click="trackResume('about')"
             >
               <i class="fas fa-download" aria-hidden="true"></i>
               {{ $t('about.downloadResume') }}
@@ -64,27 +64,11 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import resumePt from '@/assets/docs/curriculo-augusto-seabra.pdf'
-import resumeEn from '@/assets/docs/resume-augusto-seabra.pdf'
 import { useExperienceData } from '@/composables/useExperienceData'
+import { useResume } from '@/composables/useResume'
 
-const { locale } = useI18n()
 const { experience } = useExperienceData()
-
-// Résumé in the site's language: Portuguese when the site is in PT, English otherwise.
-// A plain same-origin link: mobile Chrome rejects JS-built download links
-// (download + target=_blank) with "file wasn't available on site".
-const resume = computed(() =>
-  locale.value === 'pt'
-    ? { url: resumePt, name: 'Currículo - Augusto Seabra.pdf' }
-    : { url: resumeEn, name: 'Resume - Augusto Seabra.pdf' }
-)
-
-const trackDownload = () => {
-  window.gtag?.('event', 'download', { event_category: 'file_download', event_label: 'resume_' + locale.value, value: 1 })
-}
+const { resume, trackResume } = useResume()
 </script>
 
 <style scoped>
