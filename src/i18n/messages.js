@@ -191,7 +191,14 @@ Freelancer: projetos completos direto com o cliente e landing pages para agênci
     chatbot: {
       title: "Assistente Virtual",
       welcome:
-        "Bem-vindo à ilha! 🏝️ Sou o guia daqui. Me pergunta o que tem em cada canto (Sistemas, IA & Automação, Jogos & Mods, Educação) ou peça uma dica de por onde começar. Também conto sobre a trajetória, as certificações e como falar com o Augusto.",
+        "Oi! 🏝️ Sou o guia da ilha. Pergunte sobre os projetos, a trajetória ou como falar com o Augusto.",
+      suggestionsLabel: "Perguntas sugeridas",
+      suggestions: {
+        who: "Quem é o Augusto?",
+        start: "Por onde começo na ilha?",
+        stack: "Que tecnologias ele usa?",
+        contact: "Como falo com ele?",
+      },
       placeholder: "Digite sua pergunta...",
       error: "Desculpe, ocorreu um erro. Tente novamente.",
       timeout: "Tempo limite esgotado. Tente novamente.",
@@ -402,7 +409,14 @@ Freelance: full projects directly with clients and landing pages for marketing a
     chatbot: {
       title: "Virtual Assistant",
       welcome:
-        "Welcome to the island! 🏝️ I'm your guide here. Ask me what's in each corner (Systems, AI & Automation, Games & Mods, Education) or for a tip on where to start. I can also tell you about Augusto's background, certifications and how to reach him.",
+        "Hi! 🏝️ I'm the island's guide. Ask me about the projects, Augusto's background or how to reach him.",
+      suggestionsLabel: "Suggested questions",
+      suggestions: {
+        who: "Who is Augusto?",
+        start: "Where do I start on the island?",
+        stack: "What technologies does he use?",
+        contact: "How do I reach him?",
+      },
       placeholder: "Type your question...",
       error: "Sorry, an error occurred. Please try again.",
       timeout: "Request timeout. Please try again.",

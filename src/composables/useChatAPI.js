@@ -64,9 +64,11 @@ export function useChatAPI(apiBaseUrl) {
   const getProjectsSection = () => {
     const isPt = locale.value !== "en";
     const lang = isPt ? "pt" : "en";
-    const lines = Object.values(districts).flatMap((d) =>
-      d.projects.map((p) => `- ${p.title}: ${p.desc[lang]} (${t("hub.ease." + p.ease)}, ${t("hub.progress", { n: p.progress })}) ${p.links[0].url}`)
-    );
+    // Grouped by island place so "where do I start?" can point at a building
+    const lines = Object.entries(districts).flatMap(([id, d]) => [
+      `${t(`hub.places.${id}.label`)} (${t(`hub.places.${id}.hint`)}):`,
+      ...d.projects.map((p) => `- ${p.title}: ${p.desc[lang]} (${t("hub.ease." + p.ease)}, ${t("hub.progress", { n: p.progress })}) ${p.links[0].url}`),
+    ]);
     lines.push(`- Valise (${isPt ? "produto pago" : "paid product"}): ${t("hub.valise.text")} ${valise.url}`);
     return {
       section: isPt ? "Projetos open source" : "Open source projects",
@@ -79,9 +81,11 @@ export function useChatAPI(apiBaseUrl) {
     content: [
       `${t("about.education")}: ${t("about.educationText")}`,
       `${t("about.mainProjects")}: ${t("about.mainProjectsText")}`,
+      `${t("about.interests")}: ${t("about.interestsText")}`,
+      `${t("about.plus")}: ${t("about.plusText")}`,
     ]
       .join("\n")
-      .substring(0, 1500),
+      .substring(0, 2500),
   });
 
   const getCertificatesSection = () => ({

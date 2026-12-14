@@ -39,6 +39,23 @@
           :message="message"
         />
         
+        <div
+          v-if="showSuggestions"
+          class="chatbot-suggestions"
+          role="group"
+          :aria-label="$t('chatbot.suggestionsLabel')"
+        >
+          <button
+            v-for="key in SUGGESTION_KEYS"
+            :key="key"
+            type="button"
+            class="suggestion-chip"
+            @click="sendText($t(`chatbot.suggestions.${key}`))"
+          >
+            {{ $t(`chatbot.suggestions.${key}`) }}
+          </button>
+        </div>
+
         <TypingIndicator v-if="isTyping" />
       </main>
       
@@ -75,7 +92,7 @@
 </template>
 
 <script setup>
-import { watch, onMounted, onUnmounted } from 'vue'
+import { computed, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ChatMessage from './ChatMessage.vue'
 import TypingIndicator from './TypingIndicator.vue'
@@ -98,12 +115,22 @@ const {
 
 const { sendMessage } = useChatAPI(API_BASE_URL)
 
-const handleSendMessage = async () => {
-  if (!currentMessage.value.trim() || isTyping.value) return
-  
-  const userMessage = currentMessage.value.trim()
-  addMessage(userMessage, true)
+// Suggested questions under the welcome; they go away once the visitor asks anything
+const SUGGESTION_KEYS = ['who', 'start', 'stack', 'contact']
+const showSuggestions = computed(
+  () => !isTyping.value && messages.value.length > 0 && !messages.value.some((m) => m.isUser)
+)
+
+const handleSendMessage = () => {
+  const text = currentMessage.value.trim()
+  if (!text) return
   currentMessage.value = ''
+  sendText(text)
+}
+
+const sendText = async (userMessage) => {
+  if (!userMessage || isTyping.value) return
+  addMessage(userMessage, true)
   
   isTyping.value = true
   
@@ -303,6 +330,41 @@ onUnmounted(() => {
   background: #a8a8a8;
 }
 
+.chatbot-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -0.25rem 0 0.75rem calc(40px + 0.75rem); /* lines up with the bot bubble, past the avatar */
+}
+
+.suggestion-chip {
+  min-height: 36px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-color);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.suggestion-chip:hover,
+.suggestion-chip:active {
+  background: var(--primary-color);
+  color: var(--on-primary);
+}
+
+.suggestion-chip:focus-visible {
+  outline: 3px solid rgba(var(--purple-rgb), 0.3);
+  outline-offset: 2px;
+}
+
 .chatbot-input {
   padding: 1rem;
   border-top: 1px solid var(--border);
@@ -443,6 +505,15 @@ onUnmounted(() => {
     flex-shrink: 0;
     padding: 0.75rem 1rem;
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .chatbot-suggestions {
+    margin-left: 0;
+  }
+
+  .suggestion-chip {
+    min-height: 40px;
+    font-size: 0.9rem;
   }
 
   .message-input {
