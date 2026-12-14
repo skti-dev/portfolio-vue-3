@@ -105,7 +105,7 @@ Os projetos do hub (texto, ordem, links, facilidade e % concluído) ficam em `sr
 
 ## Licença
 
-Código sob a licença MIT. Veja [`LICENSE`](LICENSE). A foto, o diploma, os certificados e os textos sobre mim são pessoais e não entram na licença.
+Código sob a licença MIT. Veja [`LICENSE`](LICENSE). A foto, o currículo, os certificados e os textos sobre mim são pessoais e não entram na licença.
 
 ---
 

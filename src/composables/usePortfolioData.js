@@ -1,6 +1,5 @@
 import { ref, readonly } from "vue";
 import profilePicture from "@/assets/images/Foto perfil - recortada.jpg";
-import diplomaPdf from "@/assets/docs/RepresentacaoVisualDiplomaDigital-FIAP.pdf";
 
 const projects = ref([
   {
@@ -68,7 +67,6 @@ const contact = ref({
 
 const assets = ref({
   profilePicture,
-  diplomaPdf,
 });
 
 export function usePortfolioData() {
