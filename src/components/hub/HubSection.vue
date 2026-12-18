@@ -74,7 +74,11 @@
           <button type="button" class="back" @click="select(null)">← {{ $t('hub.panel.back') }}</button>
           <h2>{{ $t('hub.places.' + selected + '.title') }}</h2>
           <p class="muted">{{ $t('hub.places.' + selected + '.text') }}</p>
-          <article v-for="p in districts[selected].projects" :key="p.id" class="card">
+          <article v-for="p in districts[selected].projects" :key="p.id" class="card" :class="{ highlight: p.highlight }">
+            <a v-if="p.image" class="card-shot" :href="p.links[0].url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img :src="p.image" alt="" loading="lazy" width="720" height="383" />
+            </a>
+            <span v-if="p.highlight" class="pill highlight"><StarIcon />{{ $t('hub.highlight') }}</span>
             <a class="card-title" :href="p.links[0].url" target="_blank" rel="noopener noreferrer">{{ p.title }} <span aria-hidden="true">↗</span></a>
             <p>{{ p.desc[lang] }}</p>
             <div class="meta">
@@ -147,6 +151,7 @@ const linkLabel = (l) =>
 const icon = (viewBox, d, attrs = { fill: 'currentColor' }) => () =>
   h('svg', { width: 14, height: 14, viewBox, 'aria-hidden': 'true', class: 'icon', ...attrs }, [h('path', { d })])
 const CrownIcon = icon('0 0 24 24', 'M2.5 7.5 7 11l5-7 5 7 4.5-3.5L19.5 19h-15z')
+const StarIcon = icon('0 0 24 24', 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z')
 const PlayIcon = icon('0 0 24 24', 'M7 4.5v15l12.5-7.5z')
 const GithubIcon = icon(
   '0 0 16 16',
@@ -559,6 +564,36 @@ defineExpose({ select })
   padding: 16px;
   border-radius: 16px;
   background: var(--surface);
+}
+.card.highlight {
+  border: 2px solid #2e9e5b;
+  box-shadow: 0 6px 20px rgba(46, 158, 91, 0.18);
+}
+.card-shot {
+  display: block;
+  margin: -4px -4px 2px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.card-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+.card-shot:hover img {
+  transform: scale(1.03);
+}
+.pill.highlight {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: transparent;
+  background: #2e9e5b;
+  color: #fff;
+  font-weight: 700;
 }
 .card p {
   margin: 0;

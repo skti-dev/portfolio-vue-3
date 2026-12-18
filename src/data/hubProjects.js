@@ -8,6 +8,9 @@
 //
 // links: { kind: "demo", url } opens the live app; { kind: "code", url, part? } opens a repo.
 // `part` (hub.parts.* in i18n) names the piece when a project has more than one repo.
+// highlight: true puts a badge and the `image` screenshot on the card.
+
+import ecommerceShot from "@/assets/images/hub-ecommerce.webp";
 
 const gh = (repo) => `https://github.com/skti-dev/${repo}`;
 const demo = (url) => ({ kind: "demo", url });
@@ -16,6 +19,19 @@ const code = (repo, part) => ({ kind: "code", url: gh(repo), ...(part && { part 
 export const districts = {
   sis: {
     projects: [
+      {
+        id: "ecommerce",
+        title: "E-commerce Folha & Fio",
+        highlight: true, // first in the place, with a screenshot and a badge
+        image: ecommerceShot,
+        desc: {
+          pt: "Loja completa no ar: vitrine com busca, carrinho, frete pelo CEP, cupom, checkout com Pix e painel admin aberto a visitantes. Vue 3 + Node.js/Express + MongoDB num só repositório.",
+          en: "Full store, live: storefront with search, cart, shipping by ZIP code, coupons, Pix checkout and an admin panel open to visitors. Vue 3 + Node.js/Express + MongoDB in one repo.",
+        },
+        ease: 1, // live demo with fake data, reset daily
+        progress: 100,
+        links: [demo("https://ecommerce.skti.dev/#/"), code("ecommerce")],
+      },
       {
         id: "weather",
         title: "Weather Worker",
@@ -48,17 +64,6 @@ export const districts = {
         ease: 4,
         progress: 60,
         links: [code("oficina-app-frontend", "app"), code("oficina-app-backend", "api")],
-      },
-      {
-        id: "ecommerce",
-        title: "E-commerce",
-        desc: {
-          pt: "Loja com painel admin, frete e Pix. Frontend + backend.",
-          en: "Online store with admin panel, shipping and Pix. Frontend + backend.",
-        },
-        ease: 4,
-        progress: 50,
-        links: [code("ecommerce-frontend", "front"), code("ecommerce-backend", "back")],
       },
     ],
   },
