@@ -5,7 +5,7 @@ Portfólio de Augusto Seabra em Vue 3: uma ilha 3D em voxel onde cada construç�
 [![Site](https://img.shields.io/badge/site-online-2ea44f)](https://skti-dev.github.io/portfolio-vue-3/)
 ![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-0.170-000000?logo=threedotjs)
-![Vite 5](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
 ![Ilha 3D em voxel com os lugares Sistemas, IA & Automação, Jogos & Mods, Educação, Café e Valise](docs/images/ilha.png)
