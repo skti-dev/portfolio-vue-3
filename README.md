@@ -83,7 +83,7 @@ Os projetos do hub (texto, ordem, links, facilidade e % concluído) ficam em `sr
 
 - [Vue](https://vuejs.org/) 3, Vue Router e vue-i18n
 - [Three.js](https://threejs.org/) para a ilha
-- [Vite](https://vitejs.dev/) 5
+- [Vite](https://vitejs.dev/) 6
 - marked e DOMPurify para as respostas do chat
 - GitHub Actions e GitHub Pages
 
